@@ -1,0 +1,7 @@
+yfinance
+pandas
+mplfinance
+matplotlib
+requests
+google-genai
+lxml

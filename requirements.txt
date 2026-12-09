@@ -5,3 +5,5 @@ matplotlib
 requests
 google-genai
 lxml
+six
+setuptools

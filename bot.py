@@ -140,10 +140,13 @@ MAX_IA_POR_RONDA = 8                # análisis IA por ronda (las señales fuert
 IA_EN_PREAVISOS = False             # los pre-avisos aún no son señal: no gastan IA
 
 # Qué activos vigilar
-TOP_CRIPTOS = 40                    # las N criptos con más volumen en Binance (frente a USDT)
-MIN_VOLUMEN_CRIPTO_24H = 20_000_000 # mínimo negociado en 24 h (USDT) para entrar en la lista
+TOP_CRIPTOS = 80                    # las N criptos con más volumen en Binance (frente a USDT)
+MIN_VOLUMEN_CRIPTO_24H = 5_000_000  # mínimo negociado en 24 h (USDT) para entrar en la lista
+MIN_VOLUMEN_MEMECOIN_24H = 2_000_000  # las memecoins conocidas entran con menos volumen
+VERSION_UNIVERSO = 2                # súbela para obligar a rehacer la lista de activos
+MEMECOINS = {"DOGE", "SHIB", "PEPE", "BONK", "WIF", "FLOKI", "TRUMP", "PENGU", "FARTCOIN", "MEME", "NEIRO", "TURBO", "POPCAT", "MOODENG", "PNUT", "BOME", "ACT", "GOAT", "1000SATS", "1000CAT", "CHEEMS", "DOGS", "PEOPLE", "BRETT", "MEW", "SPX", "GIGA", "MOG", "PUMP", "USELESS"}
 INCLUIR_SP500 = True                # añadir empresas del S&P 500
-MAX_EMPRESAS_SP500 = 150            # solo las N más negociadas del S&P 500 (None = las ~500)
+MAX_EMPRESAS_SP500 = 250            # solo las N más negociadas del S&P 500 (None = las ~500)
 MIN_EFECTIVO_DIARIO = 5_000_000     # acciones: dinero medio negociado al día (USD/EUR)
 
 # Ritmo
@@ -260,6 +263,11 @@ NO_CRIPTO = {"USDT", "USDC", "FDUSD", "TUSD", "DAI", "USDP", "BUSD", "USDE", "US
              "BETH", "STETH", "WETH", "GBP", "TRY", "BRL", "JPY", "UST", "USTC", "SUSD"}
 
 
+def es_estable(base):
+    """Estables y envoltorios: no tienen sentido para el método (RWUSD, USDG, ...)."""
+    return base in NO_CRIPTO or base.endswith("USD") or base.startswith("USD") or base.endswith("EUR")
+
+
 def _binance_get(ruta, params=None):
     for base in BINANCE_BASES:
         try:
@@ -283,7 +291,7 @@ def criptos_binance():
         if not s.endswith("USDT"):
             continue
         base = s[:-4]
-        if not base or base in NO_CRIPTO:
+        if not base or es_estable(base):
             continue
         try:
             vol = float(x.get("quoteVolume", 0))
@@ -291,10 +299,13 @@ def criptos_binance():
                 continue  # par sin actividad (retirado)
         except Exception:
             continue
-        if vol >= MIN_VOLUMEN_CRIPTO_24H:
+        if vol >= MIN_VOLUMEN_CRIPTO_24H or (base in MEMECOINS and vol >= MIN_VOLUMEN_MEMECOIN_24H):
             filas.append((base, vol))
     filas.sort(key=lambda f: f[1], reverse=True)
-    return filas[:TOP_CRIPTOS]
+    elegidas = filas[:TOP_CRIPTOS]
+    nombres = {b for b, _ in elegidas}
+    elegidas += [f for f in filas[TOP_CRIPTOS:] if f[0] in MEMECOINS and f[0] not in nombres]
+    return elegidas
 
 
 def lista_sp500():
@@ -1624,14 +1635,14 @@ def _universo_en_cache():
     try:
         with open(RUTA_UNIVERSO, encoding="utf-8") as f:
             d = json.load(f)
-        if time.time() - d["t"] < 86400 and d["universo"]:
+        if time.time() - d["t"] < 86400 and d["universo"] and d.get("v") == VERSION_UNIVERSO:
             return d["universo"], d["resumen"]
     except Exception:
         pass
     universo, resumen = construir_universo()
     try:
         with open(RUTA_UNIVERSO, "w", encoding="utf-8") as f:
-            json.dump({"t": time.time(), "universo": universo, "resumen": resumen}, f, ensure_ascii=False)
+            json.dump({"v": VERSION_UNIVERSO, "t": time.time(), "universo": universo, "resumen": resumen}, f, ensure_ascii=False)
     except Exception as e:
         log(f"No se pudo guardar la lista de activos: {e}")
     return universo, resumen

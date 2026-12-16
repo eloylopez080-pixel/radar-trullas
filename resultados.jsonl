@@ -8,3 +8,4 @@
 {"v":1,"ev":"h","id":"LINKUSDT|REBOTE|2026-12-16T00:00:00","h":1,"ret_pct":-0.127823,"ref_pct":-0.142997,"entrada":7.041,"cierre":7.032,"vela_h":"2026-12-16T04:00:00","evaluada_utc":"2026-12-16T08:22:55Z"}
 {"v":1,"ev":"h","id":"BNBUSDT|REBOTE|2026-12-16T00:00:00","h":1,"ret_pct":-0.782023,"ref_pct":-0.167389,"entrada":434.77,"cierre":431.37,"vela_h":"2026-12-16T04:00:00","evaluada_utc":"2026-12-16T08:22:55Z"}
 {"v":1,"ev":"h","id":"ASTERUSDT|REBOTE|2026-12-15T20:00:00","h":3,"ret_pct":-1.44854,"ref_pct":-0.531595,"entrada":0.3935,"cierre":0.3878,"vela_h":"2026-12-16T08:00:00","evaluada_utc":"2026-12-16T12:03:04Z"}
+{"v":1,"ev":"h","id":"ENAUSDT|CORTE_DOWN|2026-12-16T04:00:00","h":1,"ret_pct":-2.27273,"ref_pct":0.205544,"entrada":0.0968,"cierre":0.099,"vela_h":"2026-12-16T08:00:00","evaluada_utc":"2026-12-16T12:12:58Z"}

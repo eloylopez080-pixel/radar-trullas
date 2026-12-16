@@ -1,1 +1,136 @@
-{"name":"Radar Trullas","on":{"schedule":[{"cron":"4,14,24,34,44,54 * * * *"}],"workflow_dispatch":{}},"concurrency":{"group":"radar","cancel-in-progress":false},"permissions":{"contents":"read"},"jobs":{"ronda":{"runs-on":"ubuntu-latest","timeout-minutes":15,"env":{"TZ":"Europe/Madrid","RADAR_UNA_VEZ":"1","PYTHONIOENCODING":"utf-8","CLAVES":"${{ secrets.CLAVES }}"},"steps":[{"uses":"actions/checkout@v4"},{"uses":"actions/setup-python@v5","with":{"python-version":"3.12","cache":"pip"}},{"name":"Instalar dependencias","run":"pip install -r requirements.txt"},{"name":"Recuperar estado","uses":"actions/cache/restore@v4","with":{"path":"estado_radar.json\nuniverso_cache.json\nlatido.json","key":"radar-estado-${{ github.run_id }}","restore-keys":"radar-estado-"}},{"name":"Ronda del radar","run":"python bot.py --una-vez"},{"name":"Latido diario","run":"python - <<'PY'\nimport json,os,requests,datetime\nclaves={}\nfor l in os.environ.get('CLAVES','').splitlines():\n    if '=' in l and not l.strip().startswith('#'):\n        k,v=l.split('=',1)\n        claves[k.strip().upper()]=v.strip().strip('\"').strip(\"'\")\nurl=claves.get('ESTADO') or claves.get('GENERAL','')\ntry:\n    d=json.load(open('latido.json'))\nexcept Exception:\n    d={}\nhoy=datetime.date.today().isoformat()\nif url.startswith('https://discord') and d.get('dia')!=hoy and datetime.datetime.now().hour>=8:\n    r=requests.post(url,json={'embeds':[{'title':'Radar activo','description':'El radar esta funcionando en GitHub (cada 10 min aprox). Este mensaje sale una vez al dia.','color':3066993}]},timeout=20)\n    if r.status_code<300:\n        d['dia']=hoy\njson.dump(d,open('latido.json','w'))\nPY"},{"name":"Guardar estado","if":"always()","uses":"actions/cache/save@v4","with":{"path":"estado_radar.json\nuniverso_cache.json\nlatido.json","key":"radar-estado-${{ github.run_id }}"}}]}}}
+name: Radar Trullas
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+# Solo una ejecución a la vez (si una tarda, la siguiente espera)
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # solo se usa para guardar el seguimiento de señales en la rama "datos-seguimiento"
+  actions: write
+
+jobs:
+  ronda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Europe/Madrid
+      RADAR_UNA_VEZ: "1"
+      PYTHONIOENCODING: utf-8
+      CLAVES: ${{ secrets.CLAVES }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Recuperar estado (para no repetir avisos)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            estado_radar.json
+            universo_cache.json
+          key: radar-estado-${{ github.run_id }}
+          restore-keys: |
+            radar-estado-
+
+      - name: Preparar datos de seguimiento (rama datos-seguimiento)
+        # Si algo falla aquí, el radar funciona igual que antes (sin guardar el seguimiento) y el paso
+        # "Avisar si falló el seguimiento" deja una advertencia visible en la página de la ejecución.
+        id: datos_prep
+        continue-on-error: true
+        run: |
+          git config user.name "radar-trullas-bot"
+          git config user.email "radar-trullas-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin datos-seguimiento >/dev/null 2>&1; then
+            echo "La rama de datos ya existe."
+          else
+            echo "Creando la rama de datos (primera vez)..."
+            VACIO=$(git hash-object -t tree /dev/null)
+            INICIO=$(git commit-tree "$VACIO" -m "Inicio de la rama de datos del seguimiento")
+            git push origin "$INICIO:refs/heads/datos-seguimiento"
+          fi
+          git fetch --no-tags origin "+refs/heads/datos-seguimiento:refs/remotes/origin/datos-seguimiento"
+          git worktree add -B datos-seguimiento datos origin/datos-seguimiento
+          cd datos
+          [ -f .gitattributes ] || printf '*.jsonl merge=union\n' > .gitattributes
+          [ -f .gitignore ] || printf '.lock\n' > .gitignore
+          if [ ! -f LEEME.md ]; then
+            cat > LEEME.md <<'EOF'
+          # Datos de seguimiento del Radar Trullás
+
+          Registro automático de las señales del bot y de lo que ocurrió después. Solo contiene datos de mercado
+          y de las señales (activo, tipo, vela, precio, EMA, RSI, ATR, volumen relativo, stop, objetivo, resultados).
+          No contiene claves, tokens ni webhooks. Es informativo: no es asesoramiento financiero.
+
+          - senales.jsonl: una línea por señal (estado "enviada" o "sombra" con su motivo).
+          - resultados.jsonl: rentabilidad a 1, 3, 6, 12 y 24 velas, recorrido máximo y stop/objetivo.
+          - informes.jsonl: partes del informe semanal ya enviadas.
+
+          Los ficheros solo se amplían (nunca se reescriben) y cada línea tiene una clave única.
+          EOF
+          fi
+
+      - name: Ejecutar una ronda del radar
+        run: python bot.py --una-vez
+
+      - name: Guardar estado
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            estado_radar.json
+            universo_cache.json
+          key: radar-estado-${{ github.run_id }}
+
+      - name: Guardar datos de seguimiento
+        # Solo si la preparación salió bien. Un fallo aquí NO detiene el radar (continue-on-error), pero el
+        # paso siguiente lo convierte en una advertencia visible.
+        id: datos_guardar
+        if: always() && steps.datos_prep.outcome == 'success'
+        continue-on-error: true
+        run: |
+          if [ ! -e datos/.git ]; then echo "No hay rama de datos preparada: no se puede guardar nada."; exit 1; fi
+          cd datos
+          if [ "$(git rev-parse --abbrev-ref HEAD)" != "datos-seguimiento" ]; then echo "Rama inesperada: no se guarda nada."; exit 1; fi
+          git add -A
+          if git diff --cached --quiet; then echo "Sin cambios en el seguimiento."; exit 0; fi
+          git commit -q -m "Seguimiento $(date -u +%Y-%m-%dT%H:%MZ)"
+          for intento in 1 2 3 4 5; do
+            if git push origin HEAD:refs/heads/datos-seguimiento; then echo "Datos de seguimiento guardados."; exit 0; fi
+            echo "Push rechazado (intento $intento): se actualiza y se reintenta..."
+            git fetch --no-tags origin "+refs/heads/datos-seguimiento:refs/remotes/origin/datos-seguimiento"
+            git rebase origin/datos-seguimiento || { git rebase --abort; echo "No se pudo combinar con la rama remota."; exit 1; }
+            sleep $((intento * ${REINTENTO_S:-3}))
+          done
+          echo "No se pudo guardar tras 5 intentos."
+          exit 1
+
+      - name: Avisar si falló el seguimiento
+        # Convierte el fallo en una advertencia amarilla en la página de la ejecución (y en su resumen).
+        # La ejecución sigue en verde: el radar y los avisos no dependen del seguimiento.
+        if: always() && (steps.datos_prep.outcome == 'failure' || steps.datos_guardar.outcome == 'failure')
+        run: |
+          if [ "${{ steps.datos_prep.outcome }}" = "failure" ]; then
+            MSG="No se pudo preparar la rama datos-seguimiento: en esta ronda el seguimiento de señales NO se guarda. El radar y los avisos han funcionado con normalidad."
+          else
+            MSG="No se pudieron guardar los datos en la rama datos-seguimiento: las señales de esta ronda pueden perderse. El radar y los avisos han funcionado con normalidad."
+          fi
+          echo "::warning title=Seguimiento de señales: datos NO guardados::$MSG"
+          {
+            echo "### ⚠️ Seguimiento de señales: datos NO guardados"
+            echo
+            echo "$MSG"
+            echo
+            echo "Mira el paso anterior del registro para ver el motivo (permisos del token, rama protegida, red...)."
+          } >> "$GITHUB_STEP_SUMMARY"

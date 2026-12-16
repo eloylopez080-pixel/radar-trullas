@@ -46,3 +46,4 @@
 {"v":1,"ev":"h","id":"HSY|CORTE_DOWN|2026-12-16T09:30:00","h":1,"ret_pct":1.19197,"ref_pct":0.0254929,"entrada":169.25751,"cierre":167.24001,"vela_h":"2026-12-16T13:30:00","evaluada_utc":"2026-12-16T22:42:45Z"}
 {"v":1,"ev":"h","id":"COR|VOLUMEN_INUSUAL|2026-12-16T09:30:00","h":1,"ret_pct":-0.160004,"ref_pct":0.0692215,"entrada":349.98999,"cierre":349.42999,"vela_h":"2026-12-16T13:30:00","evaluada_utc":"2026-12-16T22:42:45Z"}
 {"v":1,"ev":"h","id":"UAL|PRE_DOWN|2026-12-16T09:30:00","h":1,"ret_pct":0.266589,"ref_pct":0.0632046,"entrada":105.03,"cierre":104.75,"vela_h":"2026-12-16T13:30:00","evaluada_utc":"2026-12-16T22:42:45Z"}
+{"v":1,"ev":"h","id":"PG|VOLUMEN_INUSUAL|2026-12-16T09:30:00","h":1,"ret_pct":-0.621191,"ref_pct":0.0508634,"entrada":173.86,"cierre":172.78,"vela_h":"2026-12-16T13:30:00","evaluada_utc":"2026-12-16T23:22:53Z"}

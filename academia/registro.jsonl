@@ -1,0 +1,5 @@
+{"clave":"descartada|interno_proteccion_duplicados_informe","t":"2026-12-16T10:33:03Z","ts":1797417183.7579088,"dia":"2026-12-16","id":"interno_proteccion_duplicados_informe","motivo":"categoría «interno»: cambio interno sin valor educativo","sin_ia":true}
+{"clave":"descartada|interno_aviso_actions","t":"2026-12-16T10:33:03Z","ts":1797417183.7588637,"dia":"2026-12-16","id":"interno_aviso_actions","motivo":"categoría «infraestructura»: cambio interno sin valor educativo","sin_ia":true}
+{"clave":"descartada|interno_dependencia_six","t":"2026-12-16T10:33:03Z","ts":1797417183.7596896,"dia":"2026-12-16","id":"interno_dependencia_six","motivo":"categoría «correccion»: cambio interno sin valor educativo","sin_ia":true}
+{"clave":"intento|_bienvenida|1","t":"2026-12-16T10:33:03Z","ts":1797417183.7603097,"dia":"2026-12-16","id":"_bienvenida"}
+{"clave":"enviada|_bienvenida","t":"2026-12-16T10:33:05Z","ts":1797417185.2047496,"dia":"2026-12-16","id":"_bienvenida"}

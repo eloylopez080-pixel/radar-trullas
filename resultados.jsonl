@@ -23,3 +23,4 @@
 {"v":1,"ev":"h","id":"MEMEUSDT|CORTE_DOWN|2026-12-16T08:00:00","h":1,"ret_pct":2.37389,"ref_pct":-0.234074,"entrada":0.000337,"cierre":0.000329,"vela_h":"2026-12-16T12:00:00","evaluada_utc":"2026-12-16T16:03:18Z"}
 {"v":1,"ev":"h","id":"GRF.MC|REBOTE|2026-12-16T09:00:00","h":1,"ret_pct":-1.49958,"ref_pct":-0.00866035,"entrada":9.3360004,"cierre":9.1960001,"vela_h":"2026-12-16T13:00:00","evaluada_utc":"2026-12-16T16:32:59Z"}
 {"v":1,"ev":"h","id":"CLNX.MC|VOLUMEN_INUSUAL|2026-12-16T09:00:00","h":1,"ret_pct":-0.113125,"ref_pct":0.0162286,"entrada":26.52,"cierre":26.49,"vela_h":"2026-12-16T13:00:00","evaluada_utc":"2026-12-16T16:32:59Z"}
+{"v":1,"ev":"h","id":"GRF.MC|REBOTE|2026-12-15T17:00:00","h":3,"ret_pct":-1.2433,"ref_pct":-0.0641542,"entrada":9.3299999,"cierre":9.2139997,"vela_h":"2026-12-16T17:00:00","evaluada_utc":"2026-12-16T17:32:54Z"}

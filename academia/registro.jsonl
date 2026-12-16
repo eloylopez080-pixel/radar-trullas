@@ -8,3 +8,5 @@
 {"clave":"intento|novedad_seguimiento|1","t":"2026-12-16T11:42:59Z","ts":1797421379.0554097,"dia":"2026-12-16","id":"novedad_seguimiento"}
 {"clave":"enviada|novedad_seguimiento","t":"2026-12-16T11:43:00Z","ts":1797421380.5168579,"dia":"2026-12-16","id":"novedad_seguimiento"}
 {"clave":"llamada|ema_tendencia|1","t":"2026-12-16T15:52:51Z","ts":1797436371.9005818,"dia":"2026-12-16","id":"ema_tendencia"}
+{"clave":"llamada|ema_tendencia|2","t":"2026-12-16T19:13:03Z","ts":1797448383.612514,"dia":"2026-12-16","id":"ema_tendencia"}
+{"clave":"rechazada|ema_tendencia|2","t":"2026-12-16T19:13:05Z","ts":1797448385.4752195,"dia":"2026-12-16","id":"ema_tendencia","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}

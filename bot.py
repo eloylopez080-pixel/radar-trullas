@@ -52,6 +52,13 @@ RUTA_ESTADO = os.path.join(CARPETA, "estado_radar.json")
 RUTA_SP500 = os.path.join(CARPETA, "sp500_cache.csv")
 RUTA_UNIVERSO = os.path.join(CARPETA, "universo_cache.json")
 UNA_VEZ = os.environ.get("RADAR_UNA_VEZ") == "1" or "--una-vez" in sys.argv   # GitHub Actions: una ronda y salir
+RUTA_DATOS = os.environ.get("RADAR_DATOS") or os.path.join(CARPETA, "datos")   # seguimiento de señales (seguimiento.py)
+VERSION_BOT = "2026-12-16-fase1-academy"     # se guarda con cada señal para saber con qué versión salió
+_e_seg = None
+try:
+    import seguimiento as _seg        # opcional: si falta o falla, el radar funciona igual que antes
+except Exception as _e:
+    _seg, _e_seg = None, _e
 
 
 def log(msg):
@@ -73,7 +80,7 @@ def log(msg):
 # 1. CLAVES (archivo claves.txt, no hace falta tocar este archivo)
 # ==============================================================================
 CANALES = ["GENERAL", "ALCISTAS", "BAJISTAS", "PREAVISOS", "BALLENAS", "SENTIMIENTO", "ESTADO",
-           "COMPRAS", "REBOTES", "NOTICIAS", "INFORMACION"]
+           "COMPRAS", "REBOTES", "NOTICIAS", "INFORMACION", "SEGUIMIENTO", "ACADEMY"]
 
 
 def _leer_claves():
@@ -126,7 +133,7 @@ def webhook_de(canal):
 TEMPORALIDAD = "4h"                 # Velas principales: "1h", "4h" o "1d"
 UMBRAL_PROXIMIDAD = 0.75            # Distancia (%) entre EMA 6 y EMA 70 para pre-aviso
 FILTRO_DIARIO_1D = True             # Exige que el precio diario esté del lado correcto de la EMA 200 diaria
-MULTIPLICADOR_VOLUMEN = 3.0         # Volumen "ballena": X veces la media de su misma franja horaria
+MULTIPLICADOR_VOLUMEN = 3.0         # Volumen inusual: X veces la media de su misma franja horaria
 STOP_ATR = 1.5                      # Stop orientativo = precio -/+ 1,5 ATR
 OBJETIVO_ATR = 3.0                  # Objetivo orientativo = precio +/- 3 ATR
 
@@ -181,7 +188,7 @@ estado = {}             # se guarda en estado_radar.json
 # 3. ESTADO PERSISTENTE (para no repetir avisos al reiniciar)
 # ==============================================================================
 def cargar_estado():
-    base = {"vistas": {}, "ultimo": {}, "fng": {}, "contadores": {}, "resumen": "", "aviso_datos": 0, "noticias": "", "info_version": ""}
+    base = {"vistas": {}, "ultimo": {}, "fng": {}, "contadores": {}, "resumen": "", "aviso_datos": 0, "noticias": "", "info_version": "", "informe_semana": "", "informe_progreso": {}, "academia": {}}
     try:
         with open(RUTA_ESTADO, encoding="utf-8") as f:
             datos = json.load(f)
@@ -598,8 +605,8 @@ TIPOS = {
                      titulo="CORTE ALCISTA (EMA 6 cruza por encima de la EMA 70)", enfriamiento_h=0, niveles=True, ia=True),
     "CORTE_DOWN": dict(canal="BAJISTAS", color=0xEF4444, emoji="🔴📉", prioridad=0, direccion="DOWN",
                        titulo="CORTE BAJISTA (EMA 6 cruza por debajo de la EMA 70)", enfriamiento_h=0, niveles=True, ia=True),
-    "BALLENA": dict(canal="BALLENAS", color=0x38BDF8, emoji="🐳💰", prioridad=1, direccion="UP",
-                    titulo="VOLUMEN FUERTE COMPRADOR", enfriamiento_h=ENFRIAMIENTO_VOLUMEN_HORAS, niveles=True, ia=True),
+    "BALLENA": dict(canal="BALLENAS", color=0x38BDF8, emoji="🔊📈", prioridad=1, direccion="UP",
+                    titulo="VOLUMEN INUSUAL", enfriamiento_h=ENFRIAMIENTO_VOLUMEN_HORAS, niveles=True, ia=True),
     "PRE_UP": dict(canal="PREAVISOS", color=0xFACC15, emoji="🟡📈", prioridad=2, direccion="UP",
                    titulo="PRE-AVISO ALCISTA: a punto de cortar hacia ARRIBA", enfriamiento_h=ENFRIAMIENTO_PREAVISO_HORAS,
                    niveles=False, ia=IA_EN_PREAVISOS),
@@ -862,8 +869,8 @@ def revisar_sentimiento_mercado():
     if previo.get("zona") == zona and previo.get("fecha") == hoy:
         return
     consejo = (
-        "😱 **PÁNICO EXTREMO:** la gente vende por miedo. Históricamente zona de acumulación, "
-        "pero el miedo puede durar semanas."
+        "😱 **PÁNICO EXTREMO:** la gente vende por miedo. El miedo puede durar semanas "
+        "y por sí solo no indica un cambio de tendencia."
         if zona == "miedo" else
         "🤑 **CODICIA EXTREMA:** euforia de compra. Cuidado con entrar tarde."
     )
@@ -973,6 +980,9 @@ def analizar_con_ia(s):
                  f"DATOS TÉCNICOS ({TEMPORALIDAD}): precio {fmt_precio(d['precio'])} | volumen {d['vol_ratio']:.1f}x "
                  f"su media | RSI {d['rsi']:.0f} | distancia a la EMA 200: {d['dist_200']:+.1f}%.\n{extra}")
 
+        if s["tipo"] == "BALLENA":
+            datos += ("NOTA: la señal solo indica volumen inusual con vela alcista; no demuestra quién compra. "
+                      "No afirmes compras institucionales ni acumulación; si propones una explicación, preséntala como hipótesis.\n")
         prompt_web = (
             f"Eres un analista independiente, escéptico y enemigo de los vendehúmos. "
             f"El activo {nombre} ({ticker}) acaba de dar esta señal técnica: '{motivo}'.\n{datos}\n"
@@ -1023,7 +1033,7 @@ CAIDA_REBOTE_CRIPTO = 25.0          # % de caída desde el máximo de 30 días p
 CAIDA_REBOTE_ACCION = 18.0
 ENFRIAMIENTO_REBOTE_HORAS = 72
 HORAS_NOTICIAS = (9, 15, 21)        # horas del día (hora de tu PC) a las que se publican noticias
-INFO_VERSION = "1"                  # súbelo si cambias el texto de INFORMACION y quieres que se vuelva a publicar
+INFO_VERSION = "2"                  # súbelo si cambias el texto de INFORMACION y quieres que se vuelva a publicar
 AVISO_LEGAL = "Informativo · no es asesoramiento financiero. Decide tú y no arriesgues dinero que no puedas perder."
 
 _web_pausada_hasta = 0.0
@@ -1107,6 +1117,8 @@ def procesar_compra(s, filtro_txt, niveles):
     ticker, info, d = s["ticker"], s["info"], s["datos"]
     previos = criterios_compra(d, filtro_txt, False)
     if sum(1 for _, ok in previos if ok) < PUNTOS_MINIMOS_COMPRA - 1:
+        s["_compra"] = dict(enviada=False, motivo="criterios_compras", criterios=previos,
+                            puntos=sum(1 for _, ok in previos if ok), parcial=True)
         return False   # ni con el último criterio llegaría: no merece el canal
 
     extra, aviso = "", ""
@@ -1119,6 +1131,7 @@ def procesar_compra(s, filtro_txt, niveles):
     puntos = sum(1 for _, ok in criterios if ok)
     if puntos < PUNTOS_MINIMOS_COMPRA:
         log(f"Compra descartada {ticker}: {puntos}/{len(criterios)} criterios")
+        s["_compra"] = dict(enviada=False, motivo="criterios_compras", criterios=criterios, puntos=puntos)
         return False
 
     nombre = info["nombre"]
@@ -1186,7 +1199,9 @@ def procesar_compra(s, filtro_txt, niveles):
     if enviar_discord("COMPRAS", embed=embed, imagen_buf=imagen):
         contar("COMPRAS")
         log(f"Compra publicada: {ticker} ({puntos}/{len(criterios)})")
+        s["_compra"] = dict(enviada=True, criterios=criterios, puntos=puntos)
         return True
+    s["_compra"] = dict(enviada=False, motivo="envio_fallido", criterios=criterios, puntos=puntos)
     return False
 
 
@@ -1295,6 +1310,8 @@ def procesar_rebotes(rebotes):
                 contar("REBOTES")
                 enviados += 1
                 log(f"Rebote publicado: {ticker} (caída {d['caida']:.0f}%)")
+                seg_rebote(ticker, info, d, r["df"], "enviada")
+                academy_nota("REBOTE", ticker, info, d, None, "", texto)
             else:
                 ultima_evaluada.pop(ticker, None)
             guardar_estado()
@@ -1409,7 +1426,8 @@ def enviar_info_canales():
         {"name": "🛒 #compras", "value": "Solo los cortes alcistas más limpios: cumplen al menos 6 de 7 criterios (precio y EMA70 sobre EMA200, no estirado, RSI sano, volumen, tendencia diaria, sin resultados cerca). Análisis largo con riesgos incluidos. No es una orden: es una idea para estudiar.", "inline": False},
         {"name": "🔄 #rebotes", "value": "Activos que han caído mucho en 30 días (cripto ≥25%, acciones ≥18%) y empiezan a girar. Explica por qué podría rebotar, qué catalizadores hay y por qué podría fallar.", "inline": False},
         {"name": "🗞️ #noticias", "value": "Tres veces al día, las noticias de mercados famosos (Bitcoin, Ethereum, índices, bancos centrales, grandes empresas) con enlace a la fuente.", "inline": False},
-        {"name": "🟡 #preavisos · 🐳 #ballenas · 🌡️ #sentimiento · 📋 #estado", "value": "Medias a punto de cortar, volumen comprador fuerte, índice de miedo y codicia, y salud del bot.", "inline": False},
+        {"name": "🟡 #preavisos · 🔊 volumen inusual · 🌡️ #sentimiento · 📋 #estado", "value": "Medias a punto de cortar, volumen muy superior al habitual con vela alcista (no indica quién compra ni por qué), índice de miedo y codicia, y salud del bot.", "inline": False},
+        {"name": "📊 Seguimiento", "value": "El radar anota cada señal (también las que no envía) y mide qué ocurre después: rentabilidad a 1, 3, 6, 12 y 24 velas, recorrido máximo y si toca antes el stop o el objetivo. Cada domingo publica un informe con los resultados y el número de casos. Es un registro de lo ocurrido, no una promesa.", "inline": False},
         {"name": "🔗 Enlaces", "value": "Cada aviso abre el gráfico en TradingView y trae el acceso a Trade Republic.", "inline": False},
         {"name": "⚠️ Importante", "value": "Nada de esto es asesoramiento financiero ni garantiza ganancias. Las señales fallan. Usa siempre stop y no arriesgues dinero que no puedas perder.", "inline": False},
     ]
@@ -1421,6 +1439,268 @@ def enviar_info_canales():
     }):
         estado["info_version"] = INFO_VERSION
         guardar_estado()
+
+
+# ==============================================================================
+# 11c. SEGUIMIENTO DE SEÑALES (seguimiento.py): solo observa y registra, nunca cambia un aviso
+# ==============================================================================
+SEG = None
+MAX_CONSULTAS_EXTRA_SEGUIMIENTO = 10    # activos que ya no están en la lista pero tienen señales por medir
+
+
+def _params_seguimiento():
+    """Ajustes del bot en el momento de la señal (para no mezclar resultados de configuraciones distintas)."""
+    return {"temporalidad": TEMPORALIDAD, "ema": [6, 70, 200], "mult_volumen": MULTIPLICADOR_VOLUMEN,
+            "umbral_proximidad": UMBRAL_PROXIMIDAD, "stop_atr": STOP_ATR, "objetivo_atr": OBJETIVO_ATR,
+            "filtro_diario": FILTRO_DIARIO_1D, "puntos_min_compra": PUNTOS_MINIMOS_COMPRA,
+            "velas_minimas": VELAS_MINIMAS}
+
+
+def _zona_seg(ticker, info):
+    return "UTC" if info.get("fuente") == "binance" else zona_horaria(ticker)
+
+
+def iniciar_seguimiento():
+    global SEG
+    if _seg is None:
+        log(f"ℹ️ Seguimiento de señales desactivado (no se pudo cargar seguimiento.py: {_e_seg})")
+        return
+    try:
+        SEG = _seg.Seguimiento(RUTA_DATOS, log=log, version_bot=VERSION_BOT)
+        log(f"Seguimiento de señales activo: {len(SEG._senales)} señales guardadas")
+    except Exception as e:
+        SEG = None
+        log(f"⚠️ Seguimiento de señales desactivado: {e}")
+
+
+def seg_senal(ticker, info, tipo, datos, df, estado="enviada", motivo=None, filtro=None, niveles=None):
+    """niveles = (stop, objetivo) SOLO si se publicaron en el aviso de Discord; si no, se guardan los teóricos."""
+    if SEG is None:
+        return
+    try:
+        SEG.registrar_senal(tipo, ticker, info, datos, df, estado, motivo, filtro, niveles,
+                            _params_seguimiento(), _zona_seg(ticker, info))
+    except Exception as e:
+        log(f"Seguimiento: no se pudo anotar {tipo} de {ticker}: {e}")
+
+
+def seg_rebote(ticker, info, datos, df, estado="enviada", motivo=None):
+    if SEG is None:
+        return
+    try:
+        SEG.registrar_rebote(ticker, info, datos, df, estado, motivo, _params_seguimiento(), _zona_seg(ticker, info))
+    except Exception as e:
+        log(f"Seguimiento: no se pudo anotar el rebote de {ticker}: {e}")
+
+
+def seg_compra(s, filtro=None, niveles=None):
+    """Anota la evaluación de COMPRAS de un corte alcista (procesar_compra deja el resultado en s['_compra']).
+    niveles = (stop, objetivo) que salieron en el mensaje de COMPRAS (solo si se envió)."""
+    c = s.get("_compra")
+    if SEG is None or not c:
+        return
+    try:
+        SEG.registrar_compra(s, "enviada" if c["enviada"] else "sombra", None if c["enviada"] else c.get("motivo"),
+                             c["criterios"], c["puntos"], _params_seguimiento(), filtro,
+                             _zona_seg(s["ticker"], s["info"]), criterio7_sin_comprobar=bool(c.get("parcial")),
+                             niveles=niveles if c["enviada"] else None)
+    except Exception as e:
+        log(f"Seguimiento: no se pudo anotar la compra de {s.get('ticker')}: {e}")
+
+
+def seg_compra_limite(s, filtro_txt, filtro=None):
+    """Corte alcista enviado cuyo análisis de COMPRAS no se hizo por el límite de compras por ronda."""
+    if SEG is None:
+        return
+    try:
+        crit = criterios_compra(s["datos"], filtro_txt, False)
+        s["_compra"] = dict(enviada=False, motivo="limite_por_ronda", criterios=crit,
+                            puntos=sum(1 for _, ok in crit if ok), parcial=True)
+        seg_compra(s, filtro)
+    except Exception as e:
+        log(f"Seguimiento: no se pudo anotar la compra (límite) de {s.get('ticker')}: {e}")
+
+
+def seguimiento_ronda(universo):
+    """Mide lo ocurrido tras las señales pendientes con las velas cerradas que ya tiene el bot."""
+    if SEG is None:
+        return
+    extras = [0]
+
+    def proveedor(ticker, fuente):
+        if ticker in universo:
+            return velas_cerradas(ticker, universo[ticker])
+        if extras[0] >= MAX_CONSULTAS_EXTRA_SEGUIMIENTO:
+            return None
+        extras[0] += 1      # el activo salió de la lista: se pide su historial solo para medir sus señales
+        raw = velas_binance(ticker, TEMPORALIDAD, 1000) if fuente == "binance" \
+            else _descargar_yahoo([ticker], PERIODO_LARGO).get(ticker)
+        if raw is None or raw.empty:
+            return None
+        previo = cache_velas.get(ticker)
+        cache_velas[ticker] = raw
+        try:
+            return velas_cerradas(ticker, {"fuente": fuente})
+        finally:
+            if previo is None:
+                cache_velas.pop(ticker, None)
+            else:
+                cache_velas[ticker] = previo
+
+    try:
+        n = SEG.evaluar_pendientes(proveedor, min_edad_min=MINUTOS_TF)
+        if n:
+            log(f"Seguimiento: {n} hechos nuevos medidos")
+    except Exception as e:
+        log(f"Seguimiento: error al medir señales: {e}")
+
+
+def _aviso_actions(titulo, mensaje):
+    """En GitHub Actions, una línea '::warning' se muestra como advertencia amarilla en la página de la ejecución."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::warning title={titulo}::{mensaje}", flush=True)
+
+
+def _enviar_informe(canal, embed):
+    """Envía una parte del informe SIN reintentos ciegos (para no duplicarla).
+    True = Discord la aceptó · False = Discord la rechazó (seguro que no llegó) · None = no hay confirmación
+    (timeout, corte de red o error 5xx): puede haber llegado, así que no se reenvía sola."""
+    url = webhook_de(canal)
+    if not url:
+        log(f"Informe semanal: no hay webhook para {canal} ni GENERAL")
+        return False
+    payload = {"username": "Radar Trullás", "allowed_mentions": {"parse": []}, "embeds": [embed]}
+    for _ in range(3):
+        try:
+            r = requests.post(url, json=payload, timeout=20)
+        except Exception as e:      # no se escribe el texto del error: puede incluir la URL del webhook
+            log(f"Informe semanal: sin confirmación de Discord ({type(e).__name__}); no se reenvía automáticamente")
+            return None
+        if r.status_code == 429:
+            try:
+                espera = float(r.json().get("retry_after", 2))
+            except Exception:
+                espera = 2
+            time.sleep(min(espera, 30) + 0.5)
+            continue
+        if r.status_code < 300:
+            time.sleep(1.2)
+            return True
+        if r.status_code >= 500:
+            log(f"Informe semanal: Discord respondió {r.status_code}; no se sabe si llegó, no se reenvía automáticamente")
+            return None
+        log(f"Informe semanal: Discord lo rechazó ({r.status_code})")
+        return False
+    log("Informe semanal: Discord limita los envíos (429); se reintentará en la próxima ronda")
+    return False
+
+
+def informe_semanal():
+    """Una vez por semana (domingo desde las 20:00, hora de Madrid)."""
+    if SEG is None:
+        return
+    try:
+        canal = "SEGUIMIENTO" if _es_webhook(WEBHOOKS.get("SEGUIMIENTO", "")) else "ESTADO"
+        hecha = SEG.informe_semanal_si_toca(lambda emb: _enviar_informe(canal, emb),
+                                            semana_hecha=estado.get("informe_semana"),
+                                            memoria=estado.setdefault("informe_progreso", {}), guardar=guardar_estado)
+        res = getattr(SEG, "estado_informe", None) or {}
+        if res.get("inciertas") or res.get("agotadas"):
+            msg = (f"Informe semanal {res.get('semana')}: partes sin confirmar {res.get('inciertas')} y abandonadas "
+                   f"{res.get('agotadas')}. No se reenvían solas (podrían duplicarse)")
+            log("⚠️ " + msg)
+            _aviso_actions("Informe semanal", msg)
+        if hecha and estado.get("informe_semana") != hecha:
+            estado["informe_semana"] = hecha
+            guardar_estado()
+            log(f"Informe semanal de seguimiento terminado ({hecha})")
+    except Exception as e:
+        log(f"Seguimiento: error en el informe semanal: {e}")
+
+
+# ==============================================================================
+# 11d. RADAR ACADEMY (academy.py): módulo educativo INDEPENDIENTE. Solo lee lo que ya se ha enviado; nunca cambia un aviso
+# ==============================================================================
+ACAD = None
+_e_acad = None
+try:
+    import academy as _academy         # opcional: si falta o falla, el radar funciona igual que antes
+except Exception as _e:
+    _academy, _e_acad = None, _e
+
+
+class _VistaDelBot:
+    """Deja que Academy lea las constantes y funciones de este módulo (para comprobar sus fichas contra el código real)."""
+    def __getattr__(self, nombre):
+        try:
+            return globals()[nombre]
+        except KeyError:
+            raise AttributeError(nombre)
+
+    def __dir__(self):
+        return list(globals())
+
+
+def _academy_activa():
+    """Solo funciona con webhook PROPIO de ACADEMY (nunca usa GENERAL ni otro canal) y con clave de Gemini."""
+    return bool(client_ia) and _es_webhook(WEBHOOKS.get("ACADEMY", ""))
+
+
+def _generar_academy(prompt):
+    texto, _ = llamar_ia(prompt, web=False)
+    return texto
+
+
+def _enviar_academy(embed):
+    if not _es_webhook(WEBHOOKS.get("ACADEMY", "")):
+        return False
+    return _enviar_informe("ACADEMY", embed)
+
+
+def iniciar_academy():
+    global ACAD
+    if _academy is None:
+        log(f"ℹ️ RADAR ACADEMY no disponible ({type(_e_acad).__name__}); el radar funciona igual")
+        return
+    try:
+        ACAD = _academy.Academy(_VistaDelBot(), _generar_academy, _enviar_academy, estado, guardar_estado,
+                                os.path.join(RUTA_DATOS, "academia"), log=log, activa=_academy_activa)
+        if not _academy_activa():
+            log("ℹ️ RADAR ACADEMY desactivada (falta ACADEMY=<webhook> en CLAVES o la clave de Gemini)")
+    except Exception as e:
+        ACAD = None
+        log(f"RADAR ACADEMY no se pudo iniciar: {type(e).__name__}")
+
+
+def academy_nota(tipo, ticker, info, d, niveles=None, filtro_txt="", texto=None, puntos_compra=None):
+    """Apunta que se envió un aviso real (no llama a la IA ni envía nada). Un fallo aquí nunca afecta al radar."""
+    if ACAD is None:
+        return
+    try:
+        ACAD.registrar_alerta(tipo, ticker, info.get("nombre", ticker), d, niveles, filtro_txt, texto, puntos_compra)
+    except Exception as e:
+        log(f"Academy: no se pudo anotar el aviso de {ticker}: {type(e).__name__}")
+
+
+def academy_nota_compra(s, filtro_txt, niveles):
+    if ACAD is None:
+        return
+    try:
+        c = s.get("_compra")
+        if c and c.get("enviada"):
+            academy_nota("COMPRA", s["ticker"], s["info"], s["datos"], niveles, filtro_txt, None, (c["puntos"], len(c["criterios"])))
+    except Exception as e:
+        log(f"Academy: no se pudo anotar la compra: {type(e).__name__}")
+
+
+def academy_ronda():
+    """Una revisión de RADAR ACADEMY (como mucho una por hora; solo llama a la IA si hay algo nuevo que explicar)."""
+    if ACAD is None:
+        return
+    try:
+        ACAD.ronda()
+    except Exception as e:
+        log(f"Academy: error en la revisión: {type(e).__name__}")
 
 
 # ==============================================================================
@@ -1460,6 +1740,8 @@ def escanear(universo, completo):
                     ult_rb = estado["ultimo"].get(f"{ticker}|REBOTE")
                     if clave_rb not in estado["vistas"] and not (ult_rb and time.time() - ult_rb < ENFRIAMIENTO_REBOTE_HORAS * 3600):
                         rebotes.append(dict(ticker=ticker, info=info, datos=rb, df=df, clave=clave_rb))
+                    elif clave_rb not in estado["vistas"]:
+                        seg_rebote(ticker, info, rb, df, "sombra", "cooldown")
             except Exception as e:
                 log(f"Error buscando rebote en {ticker}: {e}")
             tipo, datos = detectar_senal(df)
@@ -1472,6 +1754,7 @@ def escanear(universo, completo):
             ult = estado["ultimo"].get(f"{ticker}|{tipo}")
             if cfg["enfriamiento_h"] and ult and (time.time() - ult) < cfg["enfriamiento_h"] * 3600:
                 estado["vistas"][clave] = time.time()
+                seg_senal(ticker, info, tipo, datos, df, "sombra", "cooldown")
                 continue
             senales.append(dict(ticker=ticker, info=info, tipo=tipo, datos=datos, df=df, clave=clave))
         except Exception as e:
@@ -1495,18 +1778,22 @@ def procesar_senales(senales):
         cfg = TIPOS[tipo]
         try:
             filtro_txt = ""
+            filtro_seg = {"estado": "no_aplica"}
             if FILTRO_DIARIO_1D and MINUTOS_TF < 1440:
                 td = tendencia_diaria(ticker, info)
                 if td:
                     precio_d, ema_d = td
                     ok = precio_d > ema_d if cfg["direccion"] == "UP" else precio_d < ema_d
+                    filtro_seg = {"estado": "ok" if ok else "rechazada", "precio_diario": precio_d, "ema200_diaria": ema_d}
                     if not ok:
                         estado["vistas"][s["clave"]] = time.time()
+                        seg_senal(ticker, info, tipo, d, s["df"], "sombra", "filtro_diario", filtro_seg)
                         continue
                     lado = "encima" if cfg["direccion"] == "UP" else "debajo"
                     filtro_txt = f"✅ Precio por {lado} de la EMA 200 diaria ({fmt_precio(ema_d)})"
                 else:
                     filtro_txt = "⚪ Sin historial diario suficiente para confirmar"
+                    filtro_seg = {"estado": "sin_datos"}
 
             if cfg["ia"] and ia_usadas < MAX_IA_POR_RONDA:
                 texto_ia, fuentes = analizar_con_ia(s)
@@ -1535,12 +1822,18 @@ def procesar_senales(senales):
                 estado["ultimo"][f"{ticker}|{tipo}"] = time.time()
                 contar(cfg["canal"])
                 log(f"Aviso enviado: {tipo} {ticker}")
+                seg_senal(ticker, info, tipo, d, s["df"], "enviada", None, filtro_seg, niveles)
+                academy_nota(tipo, ticker, info, d, niveles, filtro_txt, texto_ia)
                 if tipo == "CORTE_UP" and compras_enviadas < MAX_COMPRAS_POR_RONDA:
                     try:
                         if procesar_compra(s, filtro_txt, niveles):
                             compras_enviadas += 1
                     except Exception as e:
                         log(f"Error en compra {ticker}: {e}")
+                    seg_compra(s, filtro_seg, niveles)
+                    academy_nota_compra(s, filtro_txt, niveles)
+                elif tipo == "CORTE_UP":
+                    seg_compra_limite(s, filtro_txt, filtro_seg)
             else:
                 ultima_evaluada.pop(ticker, None)  # se reintenta en la próxima ronda
             guardar_estado()
@@ -1558,7 +1851,7 @@ def construir_embed(s, filtro_txt, texto_ia, fuentes, niveles):
 
     titulo = cfg["titulo"]
     if s["tipo"] == "BALLENA":
-        titulo += f" ({vol} la media de su franja horaria)"
+        titulo += f" ({vol} su media en esa franja horaria, con vela alcista)"
     elif s["tipo"] in ("PRE_UP", "PRE_DOWN"):
         titulo += f" (separación {d['dist_6_70']:.2f}%)"
 
@@ -1584,6 +1877,8 @@ def construir_embed(s, filtro_txt, texto_ia, fuentes, niveles):
         campos.append(campo_enlaces(ticker, info))
     except Exception as e:
         log(f"No se pudo montar el enlace de {ticker}: {e}")
+    if s["tipo"] == "BALLENA":
+        campos.append({"name": "ℹ️ Qué significa", "value": "Volumen muy superior al habitual en esta franja horaria, con vela alcista y tendencia alcista. No indica quién compra ni por qué: es solo una señal de actividad inusual.", "inline": False})
     if filtro_txt:
         campos.append({"name": "🧭 Filtro diario", "value": filtro_txt, "inline": False})
     if texto_ia:
@@ -1614,7 +1909,7 @@ def resumen_diario(universo):
     c = estado["contadores"] if estado["contadores"].get("fecha") == hoy else {}
     lineas = [f"🟢 Cortes alcistas: **{c.get('ALCISTAS', 0)}**",
               f"🔴 Cortes bajistas: **{c.get('BAJISTAS', 0)}**",
-              f"🐳 Volumen fuerte: **{c.get('BALLENAS', 0)}**",
+              f"🔊 Volumen inusual: **{c.get('BALLENAS', 0)}**",
               f"🟡 Pre-avisos: **{c.get('PREAVISOS', 0)}**",
               f"🛒 Compras a considerar: **{c.get('COMPRAS', 0)}**",
               f"🔄 Posibles rebotes: **{c.get('REBOTES', 0)}**",
@@ -1659,6 +1954,8 @@ def main():
             sys.exit(2)
 
     estado = cargar_estado()
+    iniciar_seguimiento()
+    iniciar_academy()
     log("Preparando la lista de activos (midiendo liquidez, tarda un poco)...")
     universo, resumen = _universo_en_cache() if UNA_VEZ else construir_universo()
     log(f"¡Listo! {len(universo)} activos: " + ", ".join(f"{g} {n}" for g, n in resumen.items()))
@@ -1694,8 +1991,11 @@ def main():
             revisar_sentimiento_mercado()
             revisar_noticias()
             escanear(universo, completo)
+            seguimiento_ronda(universo)
             completo = False
             resumen_diario(universo)
+            informe_semanal()
+            academy_ronda()
             guardar_estado()
         except KeyboardInterrupt:
             raise

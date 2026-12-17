@@ -209,3 +209,4 @@
 {"v":1,"ev":"h","id":"ALGOUSDT|PRE_UP|2026-12-17T04:00:00","h":3,"ret_pct":7.3695,"ref_pct":0.0439555,"entrada":0.0977,"cierre":0.1049,"vela_h":"2026-12-17T16:00:00","evaluada_utc":"2026-12-17T20:03:24Z"}
 {"v":1,"ev":"h","id":"XRPUSDT|REBOTE|2026-12-17T12:00:00","h":1,"ret_pct":1.52165,"ref_pct":-0.168134,"entrada":0.7689,"cierre":0.7806,"vela_h":"2026-12-17T16:00:00","evaluada_utc":"2026-12-17T20:03:24Z"}
 {"v":1,"ev":"h","id":"MSTRBUSDT|REBOTE|2026-12-17T12:00:00","h":1,"ret_pct":0.945505,"ref_pct":-0.262289,"entrada":58.17,"cierre":58.72,"vela_h":"2026-12-17T16:00:00","evaluada_utc":"2026-12-17T20:03:24Z"}
+{"v":1,"ev":"h","id":"GRF.MC|REBOTE|2026-12-17T13:00:00","h":1,"ret_pct":0.344675,"ref_pct":-0.0205157,"entrada":9.2840004,"cierre":9.316,"vela_h":"2026-12-17T17:00:00","evaluada_utc":"2026-12-17T20:30:44Z"}

@@ -12,3 +12,6 @@
 {"clave":"rechazada|ema_tendencia|2","t":"2026-12-16T19:13:05Z","ts":1797448385.4752195,"dia":"2026-12-16","id":"ema_tendencia","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
 {"clave":"llamada|ema_tendencia|3","t":"2026-12-17T01:52:41Z","ts":1797472361.4006138,"dia":"2026-12-17","id":"ema_tendencia"}
 {"clave":"rechazada|ema_tendencia|3","t":"2026-12-17T01:52:43Z","ts":1797472363.0344715,"dia":"2026-12-17","id":"ema_tendencia","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"llamada|ema_tendencia|4","t":"2026-12-17T08:22:50Z","ts":1797495770.1466308,"dia":"2026-12-17","id":"ema_tendencia"}
+{"clave":"rechazada|ema_tendencia|4","t":"2026-12-17T08:22:51Z","ts":1797495771.8420677,"dia":"2026-12-17","id":"ema_tendencia","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"abandonada|ema_tendencia","t":"2026-12-17T08:22:51Z","ts":1797495771.8434112,"dia":"2026-12-17","id":"ema_tendencia","motivo":"demasiadas respuestas rechazadas"}

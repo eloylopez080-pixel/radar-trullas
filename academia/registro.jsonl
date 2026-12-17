@@ -17,3 +17,5 @@
 {"clave":"abandonada|ema_tendencia","t":"2026-12-17T08:22:51Z","ts":1797495771.8434112,"dia":"2026-12-17","id":"ema_tendencia","motivo":"demasiadas respuestas rechazadas"}
 {"clave":"llamada|cruce_alcista|1","t":"2026-12-17T15:02:58Z","ts":1797519778.3873096,"dia":"2026-12-17","id":"cruce_alcista"}
 {"clave":"rechazada|cruce_alcista|1","t":"2026-12-17T15:03:00Z","ts":1797519780.3362675,"dia":"2026-12-17","id":"cruce_alcista","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"llamada|cruce_alcista|2","t":"2026-12-17T21:23:05Z","ts":1797542585.7556798,"dia":"2026-12-17","id":"cruce_alcista"}
+{"clave":"rechazada|cruce_alcista|2","t":"2026-12-17T21:23:11Z","ts":1797542591.045288,"dia":"2026-12-17","id":"cruce_alcista","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}

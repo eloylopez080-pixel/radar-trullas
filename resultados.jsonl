@@ -47,3 +47,12 @@
 {"v":1,"ev":"h","id":"COR|VOLUMEN_INUSUAL|2026-12-16T09:30:00","h":1,"ret_pct":-0.160004,"ref_pct":0.0692215,"entrada":349.98999,"cierre":349.42999,"vela_h":"2026-12-16T13:30:00","evaluada_utc":"2026-12-16T22:42:45Z"}
 {"v":1,"ev":"h","id":"UAL|PRE_DOWN|2026-12-16T09:30:00","h":1,"ret_pct":0.266589,"ref_pct":0.0632046,"entrada":105.03,"cierre":104.75,"vela_h":"2026-12-16T13:30:00","evaluada_utc":"2026-12-16T22:42:45Z"}
 {"v":1,"ev":"h","id":"PG|VOLUMEN_INUSUAL|2026-12-16T09:30:00","h":1,"ret_pct":-0.621191,"ref_pct":0.0508634,"entrada":173.86,"cierre":172.78,"vela_h":"2026-12-16T13:30:00","evaluada_utc":"2026-12-16T23:22:53Z"}
+{"v":1,"ev":"h","id":"ASTERUSDT|REBOTE|2026-12-15T20:00:00","h":6,"ret_pct":-0.43202,"ref_pct":-1.11573,"entrada":0.3935,"cierre":0.3918,"vela_h":"2026-12-16T20:00:00","evaluada_utc":"2026-12-17T00:03:38Z"}
+{"v":1,"ev":"h","id":"INJUSDT|REBOTE|2026-12-16T08:00:00","h":3,"ret_pct":-0.67086,"ref_pct":-0.41503,"entrada":4.77,"cierre":4.738,"vela_h":"2026-12-16T20:00:00","evaluada_utc":"2026-12-17T00:03:38Z"}
+{"v":1,"ev":"h","id":"WIFUSDT|REBOTE|2026-12-16T08:00:00","h":3,"ret_pct":0.0967118,"ref_pct":-0.488534,"entrada":0.1034,"cierre":0.1035,"vela_h":"2026-12-16T20:00:00","evaluada_utc":"2026-12-17T00:03:38Z"}
+{"v":1,"ev":"h","id":"MEMEUSDT|CORTE_DOWN|2026-12-16T08:00:00","h":3,"ret_pct":0.593472,"ref_pct":-0.322483,"entrada":0.000337,"cierre":0.000335,"vela_h":"2026-12-16T20:00:00","evaluada_utc":"2026-12-17T00:03:38Z"}
+{"v":1,"ev":"h","id":"WIFUSDT|REBOTE|2026-12-16T16:00:00","h":1,"ret_pct":-0.289017,"ref_pct":-0.157693,"entrada":0.1038,"cierre":0.1035,"vela_h":"2026-12-16T20:00:00","evaluada_utc":"2026-12-17T00:03:38Z"}
+{"v":1,"ev":"h","id":"PENGUUSDT|REBOTE|2026-12-16T16:00:00","h":1,"ret_pct":1.4437,"ref_pct":-0.266924,"entrada":0.003117,"cierre":0.003162,"vela_h":"2026-12-16T20:00:00","evaluada_utc":"2026-12-17T00:03:38Z"}
+{"v":1,"ev":"h","id":"ZECUSDT|REBOTE|2026-12-16T16:00:00","h":1,"ret_pct":3.1294,"ref_pct":-0.187757,"entrada":632.39,"cierre":652.18,"vela_h":"2026-12-16T20:00:00","evaluada_utc":"2026-12-17T00:03:38Z"}
+{"v":1,"ev":"h","id":"GRAMUSDT|REBOTE|2026-12-16T16:00:00","h":1,"ret_pct":2.51748,"ref_pct":-0.15487,"entrada":0.715,"cierre":0.733,"vela_h":"2026-12-16T20:00:00","evaluada_utc":"2026-12-17T00:03:38Z"}
+{"v":1,"ev":"h","id":"CRCLBUSDT|REBOTE|2026-12-16T16:00:00","h":1,"ret_pct":1.42436,"ref_pct":-0.20276,"entrada":40.72,"cierre":41.3,"vela_h":"2026-12-16T20:00:00","evaluada_utc":"2026-12-17T00:03:38Z"}

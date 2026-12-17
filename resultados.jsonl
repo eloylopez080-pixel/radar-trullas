@@ -167,3 +167,5 @@
 {"v":1,"ev":"h","id":"MSTRBUSDT|REBOTE|2026-12-17T08:00:00","h":1,"ret_pct":1.3417,"ref_pct":-0.266653,"entrada":57.39,"cierre":58.16,"vela_h":"2026-12-17T12:00:00","evaluada_utc":"2026-12-17T16:02:52Z"}
 {"v":1,"ev":"h","id":"ALGOUSDT|CORTE_UP|2026-12-17T08:00:00","h":1,"ret_pct":2.03459,"ref_pct":0.019826,"entrada":0.0983,"cierre":0.1003,"vela_h":"2026-12-17T12:00:00","evaluada_utc":"2026-12-17T16:02:52Z"}
 {"v":1,"ev":"h","id":"FRAXUSDT|VOLUMEN_INUSUAL|2026-12-17T08:00:00","h":1,"ret_pct":0.454158,"ref_pct":0.153256,"entrada":0.3523,"cierre":0.3539,"vela_h":"2026-12-17T12:00:00","evaluada_utc":"2026-12-17T16:02:52Z"}
+{"v":1,"ev":"h","id":"GRF.MC|REBOTE|2026-12-17T09:00:00","h":1,"ret_pct":0.280717,"ref_pct":-0.0200041,"entrada":9.2620001,"cierre":9.2880001,"vela_h":"2026-12-17T13:00:00","evaluada_utc":"2026-12-17T16:22:43Z"}
+{"v":1,"ev":"h","id":"ROVI.MC|CORTE_UP|2026-12-17T09:00:00","h":1,"ret_pct":0.454895,"ref_pct":0.00415951,"entrada":65.949997,"cierre":66.25,"vela_h":"2026-12-17T13:00:00","evaluada_utc":"2026-12-17T16:22:43Z"}

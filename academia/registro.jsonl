@@ -19,3 +19,6 @@
 {"clave":"rechazada|cruce_alcista|1","t":"2026-12-17T15:03:00Z","ts":1797519780.3362675,"dia":"2026-12-17","id":"cruce_alcista","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
 {"clave":"llamada|cruce_alcista|2","t":"2026-12-17T21:23:05Z","ts":1797542585.7556798,"dia":"2026-12-17","id":"cruce_alcista"}
 {"clave":"rechazada|cruce_alcista|2","t":"2026-12-17T21:23:11Z","ts":1797542591.045288,"dia":"2026-12-17","id":"cruce_alcista","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"llamada|cruce_alcista|3","t":"2026-12-18T04:03:14Z","ts":1797566594.5572104,"dia":"2026-12-18","id":"cruce_alcista"}
+{"clave":"rechazada|cruce_alcista|3","t":"2026-12-18T04:03:17Z","ts":1797566597.9507906,"dia":"2026-12-18","id":"cruce_alcista","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"abandonada|cruce_alcista","t":"2026-12-18T04:03:17Z","ts":1797566597.9525998,"dia":"2026-12-18","id":"cruce_alcista","motivo":"demasiadas respuestas rechazadas"}

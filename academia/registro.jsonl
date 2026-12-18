@@ -24,3 +24,4 @@
 {"clave":"abandonada|cruce_alcista","t":"2026-12-18T04:03:17Z","ts":1797566597.9525998,"dia":"2026-12-18","id":"cruce_alcista","motivo":"demasiadas respuestas rechazadas"}
 {"clave":"llamada|cruce_bajista|1","t":"2026-12-18T10:27:56Z","ts":1797589676.2290463,"dia":"2026-12-18","id":"cruce_bajista"}
 {"clave":"rechazada|cruce_bajista|1","t":"2026-12-18T10:27:57Z","ts":1797589677.7658277,"dia":"2026-12-18","id":"cruce_bajista","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"llamada|cruce_bajista|2","t":"2026-12-18T17:00:17Z","ts":1797613217.3944697,"dia":"2026-12-18","id":"cruce_bajista"}

@@ -34,3 +34,6 @@
 {"clave":"rechazada|rsi|1","t":"2026-12-19T09:42:43Z","ts":1797673363.8136656,"dia":"2026-12-19","id":"rsi","motivo":"predicción o promesa sin negar: «Su RSI subirá y se acercará a 80, lo que indica que ha subido mucho en poco tiem»"}
 {"clave":"llamada|rsi|2","t":"2026-12-19T16:03:12Z","ts":1797696192.5817733,"dia":"2026-12-19","id":"rsi"}
 {"clave":"rechazada|rsi|2","t":"2026-12-19T16:03:14Z","ts":1797696194.6741803,"dia":"2026-12-19","id":"rsi","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"llamada|rsi|3","t":"2026-12-19T22:22:54Z","ts":1797718974.0635898,"dia":"2026-12-19","id":"rsi"}
+{"clave":"rechazada|rsi|3","t":"2026-12-19T22:22:55Z","ts":1797718975.6169958,"dia":"2026-12-19","id":"rsi","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"abandonada|rsi","t":"2026-12-19T22:22:55Z","ts":1797718975.6190846,"dia":"2026-12-19","id":"rsi","motivo":"demasiadas respuestas rechazadas"}

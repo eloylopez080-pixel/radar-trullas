@@ -447,3 +447,4 @@
 {"v":1,"ev":"h","id":"BTCUSDT|REBOTE|2026-12-16T20:00:00","h":12,"ret_pct":3.86779,"ref_pct":-2.28914,"entrada":44038.32,"cierre":45741.63,"vela_h":"2026-12-18T20:00:00","evaluada_utc":"2026-12-19T00:02:53Z"}
 {"v":1,"ev":"h","id":"DOGEUSDT|REBOTE|2026-12-16T20:00:00","h":12,"ret_pct":8.75879,"ref_pct":-2.21824,"entrada":0.04407,"cierre":0.04793,"vela_h":"2026-12-18T20:00:00","evaluada_utc":"2026-12-19T00:02:53Z"}
 {"v":1,"ev":"h","id":"TRUMPUSDT|PRE_DOWN|2026-12-18T08:00:00","h":3,"ret_pct":-1.98939,"ref_pct":0.694186,"entrada":0.754,"cierre":0.769,"vela_h":"2026-12-18T20:00:00","evaluada_utc":"2026-12-19T00:02:53Z"}
+{"v":1,"ev":"h","id":"PROMUSDT|REBOTE|2026-12-18T16:00:00","h":1,"ret_pct":-0.567449,"ref_pct":-0.0493911,"entrada":3.877,"cierre":3.855,"vela_h":"2026-12-18T20:00:00","evaluada_utc":"2026-12-19T00:12:28Z"}

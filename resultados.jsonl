@@ -474,3 +474,11 @@
 {"v":1,"ev":"h","id":"CRCLBUSDT|REBOTE|2026-12-17T04:00:00","h":12,"ret_pct":11.0325,"ref_pct":-2.56313,"entrada":42.42,"cierre":47.1,"vela_h":"2026-12-19T04:00:00","evaluada_utc":"2026-12-19T08:03:05Z"}
 {"v":1,"ev":"h","id":"MSTRBUSDT|REBOTE|2026-12-17T04:00:00","h":12,"ret_pct":10.1396,"ref_pct":-3.4483,"entrada":56.61,"cierre":62.35,"vela_h":"2026-12-19T04:00:00","evaluada_utc":"2026-12-19T08:03:05Z"}
 {"v":1,"ev":"h","id":"ALGOUSDT|PRE_UP|2026-12-17T04:00:00","h":12,"ret_pct":8.49539,"ref_pct":0.256217,"entrada":0.0977,"cierre":0.106,"vela_h":"2026-12-19T04:00:00","evaluada_utc":"2026-12-19T08:03:05Z"}
+{"v":1,"ev":"h","id":"BTCUSDT|REBOTE|2026-12-17T08:00:00","h":12,"ret_pct":3.20647,"ref_pct":-2.25345,"entrada":45763.13,"cierre":47230.51,"vela_h":"2026-12-19T08:00:00","evaluada_utc":"2026-12-19T12:02:57Z"}
+{"v":1,"ev":"h","id":"ZECUSDT|REBOTE|2026-12-17T08:00:00","h":12,"ret_pct":1.45887,"ref_pct":-2.54634,"entrada":664.9,"cierre":674.6,"vela_h":"2026-12-19T08:00:00","evaluada_utc":"2026-12-19T12:02:57Z"}
+{"v":1,"ev":"h","id":"XRPUSDT|REBOTE|2026-12-17T08:00:00","h":12,"ret_pct":4.14224,"ref_pct":-2.14167,"entrada":0.7677,"cierre":0.7995,"vela_h":"2026-12-19T08:00:00","evaluada_utc":"2026-12-19T12:02:57Z"}
+{"v":1,"ev":"h","id":"NEARUSDT|REBOTE|2026-12-17T08:00:00","h":12,"ret_pct":3.58974,"ref_pct":-2.52791,"entrada":2.34,"cierre":2.424,"vela_h":"2026-12-19T08:00:00","evaluada_utc":"2026-12-19T12:02:57Z"}
+{"v":1,"ev":"h","id":"CRCLBUSDT|REBOTE|2026-12-17T08:00:00","h":12,"ret_pct":9.33426,"ref_pct":-2.54201,"entrada":42.96,"cierre":46.97,"vela_h":"2026-12-19T08:00:00","evaluada_utc":"2026-12-19T12:02:57Z"}
+{"v":1,"ev":"h","id":"MSTRBUSDT|REBOTE|2026-12-17T08:00:00","h":12,"ret_pct":8.64262,"ref_pct":-3.43781,"entrada":57.39,"cierre":62.35,"vela_h":"2026-12-19T08:00:00","evaluada_utc":"2026-12-19T12:02:57Z"}
+{"v":1,"ev":"h","id":"ALGOUSDT|CORTE_UP|2026-12-17T08:00:00","h":12,"ret_pct":8.13835,"ref_pct":0.294854,"entrada":0.0983,"cierre":0.1063,"vela_h":"2026-12-19T08:00:00","evaluada_utc":"2026-12-19T12:02:57Z"}
+{"v":1,"ev":"h","id":"TRUMPUSDT|PRE_DOWN|2026-12-18T08:00:00","h":6,"ret_pct":-4.77454,"ref_pct":1.29558,"entrada":0.754,"cierre":0.79,"vela_h":"2026-12-19T08:00:00","evaluada_utc":"2026-12-19T12:02:57Z"}

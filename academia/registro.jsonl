@@ -27,3 +27,6 @@
 {"clave":"llamada|cruce_bajista|2","t":"2026-12-18T17:00:17Z","ts":1797613217.3944697,"dia":"2026-12-18","id":"cruce_bajista"}
 {"clave":"llamada|cruce_bajista|3","t":"2026-12-18T20:27:59Z","ts":1797625679.5922418,"dia":"2026-12-18","id":"cruce_bajista"}
 {"clave":"rechazada|cruce_bajista|3","t":"2026-12-18T20:28:01Z","ts":1797625681.7094846,"dia":"2026-12-18","id":"cruce_bajista","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"llamada|cruce_bajista|4","t":"2026-12-19T03:03:10Z","ts":1797649390.258187,"dia":"2026-12-19","id":"cruce_bajista"}
+{"clave":"rechazada|cruce_bajista|4","t":"2026-12-19T03:03:11Z","ts":1797649391.5205076,"dia":"2026-12-19","id":"cruce_bajista","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
+{"clave":"abandonada|cruce_bajista","t":"2026-12-19T03:03:11Z","ts":1797649391.5221562,"dia":"2026-12-19","id":"cruce_bajista","motivo":"demasiadas respuestas rechazadas"}

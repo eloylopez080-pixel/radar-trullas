@@ -30,3 +30,5 @@
 {"clave":"llamada|cruce_bajista|4","t":"2026-12-19T03:03:10Z","ts":1797649390.258187,"dia":"2026-12-19","id":"cruce_bajista"}
 {"clave":"rechazada|cruce_bajista|4","t":"2026-12-19T03:03:11Z","ts":1797649391.5205076,"dia":"2026-12-19","id":"cruce_bajista","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
 {"clave":"abandonada|cruce_bajista","t":"2026-12-19T03:03:11Z","ts":1797649391.5221562,"dia":"2026-12-19","id":"cruce_bajista","motivo":"demasiadas respuestas rechazadas"}
+{"clave":"llamada|rsi|1","t":"2026-12-19T09:42:42Z","ts":1797673362.3364024,"dia":"2026-12-19","id":"rsi"}
+{"clave":"rechazada|rsi|1","t":"2026-12-19T09:42:43Z","ts":1797673363.8136656,"dia":"2026-12-19","id":"rsi","motivo":"predicción o promesa sin negar: «Su RSI subirá y se acercará a 80, lo que indica que ha subido mucho en poco tiem»"}

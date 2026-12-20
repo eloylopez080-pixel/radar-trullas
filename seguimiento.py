@@ -7,7 +7,7 @@ Qué hace este módulo (y qué NO hace):
 - Mide después qué pasó con cada una: rentabilidad a 1, 3, 6, 12 y 24 velas, recorrido máximo a favor
   y en contra, y si tocó antes el stop o el objetivo.
 - Genera un informe semanal para Discord.
-- NO cambia la detección, los umbrales, las EMA ni los filtros del bot. Solo observa y registra.
+- NO cambia la detección, los umbrales, las medias móviles ni los filtros del bot. Solo observa y registra.
 
 Almacenamiento (carpeta de datos, por defecto "datos/" junto a bot.py):
 - senales.jsonl     una línea por señal (no se modifica nunca; solo se añaden líneas nuevas)

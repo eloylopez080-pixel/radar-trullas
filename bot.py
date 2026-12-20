@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 RADAR TRULLÁS v2
-Escanea bolsa y cripto con el método de triple EMA (6 / 70 / 200) y avisa por Discord.
+Escanea bolsa y cripto con el método de triple SMA (6 / 70 / 200) y avisa por Discord.
 
 Novedades respecto a la v1:
 - Criptos desde Binance (velas de 4h reales y volumen real), elegidas solas por liquidez.
@@ -131,8 +131,8 @@ def webhook_de(canal):
 # 2. AJUSTES DEL RADAR (MÉTODO DAVID TRULLÁS)
 # ==============================================================================
 TEMPORALIDAD = "4h"                 # Velas principales: "1h", "4h" o "1d"
-UMBRAL_PROXIMIDAD = 0.75            # Distancia (%) entre EMA 6 y EMA 70 para pre-aviso
-FILTRO_DIARIO_1D = True             # Exige que el precio diario esté del lado correcto de la EMA 200 diaria
+UMBRAL_PROXIMIDAD = 0.75            # Distancia (%) entre SMA 6 y SMA 70 para pre-aviso
+FILTRO_DIARIO_1D = True             # Exige que el precio diario esté del lado correcto de la SMA 200 diaria
 MULTIPLICADOR_VOLUMEN = 3.0         # Volumen inusual: X veces la media de su misma franja horaria
 STOP_ATR = 1.5                      # Stop orientativo = precio -/+ 1,5 ATR
 OBJETIVO_ATR = 3.0                  # Objetivo orientativo = precio +/- 3 ATR
@@ -570,9 +570,11 @@ def velas_cerradas(ticker, info):
 def calcular_indicadores(df):
     df = df.copy()
     c = df["Close"]
-    df["EMA6"] = c.ewm(span=6, adjust=False).mean()
-    df["EMA70"] = c.ewm(span=70, adjust=False).mean()
-    df["EMA200"] = c.ewm(span=200, adjust=False).mean()
+    # Medias móviles SIMPLES (SMA) de 6, 70 y 200 velas. Las columnas se siguen llamando EMA6/EMA70/EMA200 por compatibilidad
+    # con los datos ya guardados, pero desde 2026-12-20 son SMA (media aritmética), no exponenciales.
+    df["EMA6"] = c.rolling(6).mean()
+    df["EMA70"] = c.rolling(70).mean()
+    df["EMA200"] = c.rolling(200).mean()
 
     # Estocástico %K(14,3)
     low_14 = df["Low"].rolling(14).min()
@@ -602,9 +604,9 @@ def calcular_indicadores(df):
 
 TIPOS = {
     "CORTE_UP": dict(canal="ALCISTAS", color=0x22C55E, emoji="🟢🚀", prioridad=0, direccion="UP",
-                     titulo="CORTE ALCISTA (EMA 6 cruza por encima de la EMA 70)", enfriamiento_h=0, niveles=True, ia=True),
+                     titulo="CORTE ALCISTA (SMA 6 cruza por encima de la SMA 70)", enfriamiento_h=0, niveles=True, ia=True),
     "CORTE_DOWN": dict(canal="BAJISTAS", color=0xEF4444, emoji="🔴📉", prioridad=0, direccion="DOWN",
-                       titulo="CORTE BAJISTA (EMA 6 cruza por debajo de la EMA 70)", enfriamiento_h=0, niveles=True, ia=True),
+                       titulo="CORTE BAJISTA (SMA 6 cruza por debajo de la SMA 70)", enfriamiento_h=0, niveles=True, ia=True),
     "BALLENA": dict(canal="BALLENAS", color=0x38BDF8, emoji="🔊📈", prioridad=1, direccion="UP",
                     titulo="VOLUMEN INUSUAL", enfriamiento_h=ENFRIAMIENTO_VOLUMEN_HORAS, niveles=True, ia=True),
     "PRE_UP": dict(canal="PREAVISOS", color=0xFACC15, emoji="🟡📈", prioridad=2, direccion="UP",
@@ -665,7 +667,7 @@ def detectar_senal(df):
 
 
 # ==============================================================================
-# 8. FILTRO DIARIO (EMA 200 en velas de 1 día)
+# 8. FILTRO DIARIO (SMA 200 en velas de 1 día)
 # ==============================================================================
 def tendencia_diaria(ticker, info):
     c = cache_diario.get(ticker)
@@ -684,7 +686,7 @@ def tendencia_diaria(ticker, info):
         if df is not None and not df.empty:
             cierre = df["Close"].dropna()
             if len(cierre) >= 200:
-                res = (float(cierre.iloc[-1]), float(cierre.ewm(span=200, adjust=False).mean().iloc[-1]))
+                res = (float(cierre.iloc[-1]), float(cierre.rolling(200).mean().iloc[-1]))
     except Exception as e:
         log(f"Error filtro diario {ticker}: {e}")
     cache_diario[ticker] = (time.time(), res)
@@ -795,7 +797,7 @@ def generar_grafico_png(df, nombre, ticker, niveles=None):
         buf = io.BytesIO()
         mpf.plot(
             df_plot, type="candle", style=estilo, addplot=adds,
-            title=f"\n{nombre} ({ticker}) - {TEMPORALIDAD} | EMA 6 (amarilla) / 70 (azul) / 200 (roja)",
+            title=f"\n{nombre} ({ticker}) - {TEMPORALIDAD} | SMA 6 (amarilla) / 70 (azul) / 200 (roja)",
             volume=bool(df_plot["Volume"].sum() > 0), figsize=(9, 5), closefig=True,
             ylabel="Precio", ylabel_lower="Volumen",
             savefig=dict(fname=buf, dpi=110, bbox_inches="tight"), **extra,
@@ -978,7 +980,7 @@ def analizar_con_ia(s):
                 log(f"Sin fundamentales de {ticker}: {e}")
         datos = (f"Fecha de hoy: {datetime.now():%d/%m/%Y}. Tipo de activo: {info['grupo']}.\n"
                  f"DATOS TÉCNICOS ({TEMPORALIDAD}): precio {fmt_precio(d['precio'])} | volumen {d['vol_ratio']:.1f}x "
-                 f"su media | RSI {d['rsi']:.0f} | distancia a la EMA 200: {d['dist_200']:+.1f}%.\n{extra}")
+                 f"su media | RSI {d['rsi']:.0f} | distancia a la SMA 200: {d['dist_200']:+.1f}%.\n{extra}")
 
         if s["tipo"] == "BALLENA":
             datos += ("NOTA: la señal solo indica volumen inusual con vela alcista; no demuestra quién compra. "
@@ -1033,7 +1035,7 @@ CAIDA_REBOTE_CRIPTO = 25.0          # % de caída desde el máximo de 30 días p
 CAIDA_REBOTE_ACCION = 18.0
 ENFRIAMIENTO_REBOTE_HORAS = 72
 HORAS_NOTICIAS = (9, 15, 21)        # horas del día (hora de tu PC) a las que se publican noticias
-INFO_VERSION = "2"                  # súbelo si cambias el texto de INFORMACION y quieres que se vuelva a publicar
+INFO_VERSION = "3"                  # súbelo si cambias el texto de INFORMACION y quieres que se vuelva a publicar
 AVISO_LEGAL = "Informativo · no es asesoramiento financiero. Decide tú y no arriesgues dinero que no puedas perder."
 
 _web_pausada_hasta = 0.0
@@ -1102,12 +1104,12 @@ def _es_accion(ticker, info):
 def criterios_compra(d, filtro_txt, hay_resultados):
     """Los 7 criterios que deben cumplirse para considerar una compra 'de verdad'."""
     return [
-        ("Precio por encima de la EMA 200", d["precio"] > d["ema200"]),
-        ("EMA 70 por encima de la EMA 200", d["ema70"] > d["ema200"]),
-        ("No está estirado (a menos de un 15% de la EMA 200)", 0 <= d["dist_200"] <= 15),
+        ("Precio por encima de la SMA 200", d["precio"] > d["ema200"]),
+        ("SMA 70 por encima de la SMA 200", d["ema70"] > d["ema200"]),
+        ("No está estirado (a menos de un 15% de la SMA 200)", 0 <= d["dist_200"] <= 15),
         ("RSI sano (45-68): hay recorrido y no hay sobrecompra", 45 <= d["rsi"] <= 68),
         ("Volumen igual o superior a su media", math.isfinite(d["vol_ratio"]) and d["vol_ratio"] >= 1.0),
-        ("Tendencia diaria confirmada (EMA 200 diaria)", filtro_txt.startswith("✅")),
+        ("Tendencia diaria confirmada (SMA 200 diaria)", filtro_txt.startswith("✅")),
         ("Sin resultados de la empresa en los próximos 7 días", not hay_resultados),
     ]
 
@@ -1142,10 +1144,10 @@ def procesar_compra(s, filtro_txt, niveles):
         prompt = (
             f"Eres un analista independiente, escéptico y enemigo de los vendehúmos. Redacta en español un análisis "
             f"EXTENSO y honesto sobre si tiene sentido comprar {nombre} ({ticker}) ahora, tras un corte alcista confirmado "
-            f"de medias (EMA 6 cruza por encima de EMA 70) en velas de {TEMPORALIDAD}.\n"
+            f"de medias (SMA 6 cruza por encima de SMA 70) en velas de {TEMPORALIDAD}.\n"
             f"Fecha: {datetime.now():%d/%m/%Y}. Tipo de activo: {info['grupo']}.\n"
-            f"DATOS TÉCNICOS: precio {fmt_precio(d['precio'])} | EMA6 {fmt_precio(d['ema6'])} | EMA70 {fmt_precio(d['ema70'])} | "
-            f"EMA200 {fmt_precio(d['ema200'])} | distancia a EMA200 {d['dist_200']:+.1f}% | RSI {d['rsi']:.0f} | "
+            f"DATOS TÉCNICOS: precio {fmt_precio(d['precio'])} | SMA6 {fmt_precio(d['ema6'])} | SMA70 {fmt_precio(d['ema70'])} | "
+            f"SMA200 {fmt_precio(d['ema200'])} | distancia a SMA200 {d['dist_200']:+.1f}% | RSI {d['rsi']:.0f} | "
             f"volumen {d['vol_ratio']:.1f}x su media | ATR {fmt_precio(d['atr'])}.\n"
             f"NIVELES ORIENTATIVOS (por ATR): stop {fmt_precio(stop) if stop else 'N/A'}, objetivo {fmt_precio(obj) if obj else 'N/A'}.\n"
             f"CRITERIOS CUMPLIDOS: {puntos}/{len(criterios)}.\n{extra}\n"
@@ -1155,7 +1157,7 @@ def procesar_compra(s, filtro_txt, niveles):
             f"cifras, fechas ni nombres. Si no hay opiniones verificables escribe 'Sin opiniones verificables recientes'. "
             f"Ignora hype de redes y titulares sensacionalistas. Nada de 'to the moon' ni promesas de ganancias.\n"
             f"Estructura (máximo 2800 caracteres):\n"
-            f"📐 **Por qué las medias apoyan la compra** (explica con los números la posición de las EMA 6/70/200, la pendiente y qué significa)\n"
+            f"📐 **Por qué las medias apoyan la compra** (explica con los números la posición de las SMA 6/70/200, la pendiente y qué significa)\n"
             f"🏦 **Qué dicen analistas y bancos** (nombres, fuente, fecha)\n"
             f"📰 **Contexto reciente** (solo lo que digan los titulares o fuentes reales)\n"
             f"⚖️ **Argumentos en contra y riesgos**\n"
@@ -1260,8 +1262,8 @@ def procesar_rebotes(rebotes):
                     f"{nombre} ({ticker}, {info['grupo']}) ha caído un {d['caida']:.0f}% desde su máximo de 30 días "
                     f"({fmt_precio(d['maximo'])} → {fmt_precio(d['precio'])}) y ahora muestra señales técnicas de posible rebote: "
                     f"RSI llegó a {d['rsi_min']:.0f} (sobreventa) y ahora está en {d['rsi']:.0f}, última vela alcista, el precio "
-                    f"recupera la EMA 6 y ha subido un {d['rebote_min']:.1f}% desde el mínimo reciente ({fmt_precio(d['minimo'])}). "
-                    f"EMA70 {fmt_precio(d['ema70'])}, EMA200 {fmt_precio(d['ema200'])}.\n{extra}\n"
+                    f"recupera la SMA 6 y ha subido un {d['rebote_min']:.1f}% desde el mínimo reciente ({fmt_precio(d['minimo'])}). "
+                    f"SMA70 {fmt_precio(d['ema70'])}, SMA200 {fmt_precio(d['ema200'])}.\n{extra}\n"
                     f"TITULARES RECIENTES (reales):\n{titulos}\n\n"
                     f"Si puedes buscar en la web, busca de las últimas 2 semanas: por qué ha caído, qué eventos próximos pueden "
                     f"mover el precio (reuniones de bancos centrales, decisiones regulatorias, resultados, ETFs, desbloqueos de "
@@ -1284,7 +1286,7 @@ def procesar_rebotes(rebotes):
                 {"name": "↗️ Desde el mínimo", "value": f"`+{d['rebote_min']:.1f}%`", "inline": True},
                 {"name": "📊 RSI (mín → ahora)", "value": f"`{d['rsi_min']:.0f} → {d['rsi']:.0f}`", "inline": True},
                 {"name": "🔊 Volumen", "value": f"`{d['vol_ratio']:.1f}x`" if math.isfinite(d["vol_ratio"]) else "`sin dato`", "inline": True},
-                {"name": "〰️ Medias (EMA)",
+                {"name": "〰️ Medias (SMA)",
                  "value": f"6: `{fmt_precio(d['ema6'])}` · 70: `{fmt_precio(d['ema70'])}` · 200: `{fmt_precio(d['ema200'])}`",
                  "inline": False},
             ]
@@ -1422,8 +1424,8 @@ def enviar_info_canales():
     if not _es_webhook(WEBHOOKS.get("INFORMACION", "")):
         return   # solo se publica si existe el canal INFORMACION (no se mezcla con GENERAL)
     campos = [
-        {"name": "🟢 #alcistas / 🔴 #bajistas", "value": "Cortes de la EMA 6 sobre la EMA 70 con la tendencia a favor (método Trullás). Cada aviso trae gráfico, stop/objetivo por ATR y análisis.", "inline": False},
-        {"name": "🛒 #compras", "value": "Solo los cortes alcistas más limpios: cumplen al menos 6 de 7 criterios (precio y EMA70 sobre EMA200, no estirado, RSI sano, volumen, tendencia diaria, sin resultados cerca). Análisis largo con riesgos incluidos. No es una orden: es una idea para estudiar.", "inline": False},
+        {"name": "🟢 #alcistas / 🔴 #bajistas", "value": "Cortes de la SMA 6 sobre la SMA 70 con la tendencia a favor (método Trullás). Cada aviso trae gráfico, stop/objetivo por ATR y análisis.", "inline": False},
+        {"name": "🛒 #compras", "value": "Solo los cortes alcistas más limpios: cumplen al menos 6 de 7 criterios (precio y SMA70 sobre SMA200, no estirado, RSI sano, volumen, tendencia diaria, sin resultados cerca). Análisis largo con riesgos incluidos. No es una orden: es una idea para estudiar.", "inline": False},
         {"name": "🔄 #rebotes", "value": "Activos que han caído mucho en 30 días (cripto ≥25%, acciones ≥18%) y empiezan a girar. Explica por qué podría rebotar, qué catalizadores hay y por qué podría fallar.", "inline": False},
         {"name": "🗞️ #noticias", "value": "Tres veces al día, las noticias de mercados famosos (Bitcoin, Ethereum, índices, bancos centrales, grandes empresas) con enlace a la fuente.", "inline": False},
         {"name": "🟡 #preavisos · 🔊 volumen inusual · 🌡️ #sentimiento · 📋 #estado", "value": "Medias a punto de cortar, volumen muy superior al habitual con vela alcista (no indica quién compra ni por qué), índice de miedo y codicia, y salud del bot.", "inline": False},
@@ -1450,7 +1452,7 @@ MAX_CONSULTAS_EXTRA_SEGUIMIENTO = 10    # activos que ya no están en la lista p
 
 def _params_seguimiento():
     """Ajustes del bot en el momento de la señal (para no mezclar resultados de configuraciones distintas)."""
-    return {"temporalidad": TEMPORALIDAD, "ema": [6, 70, 200], "mult_volumen": MULTIPLICADOR_VOLUMEN,
+    return {"temporalidad": TEMPORALIDAD, "ema": [6, 70, 200], "tipo_media": "SMA", "mult_volumen": MULTIPLICADOR_VOLUMEN,
             "umbral_proximidad": UMBRAL_PROXIMIDAD, "stop_atr": STOP_ATR, "objetivo_atr": OBJETIVO_ATR,
             "filtro_diario": FILTRO_DIARIO_1D, "puntos_min_compra": PUNTOS_MINIMOS_COMPRA,
             "velas_minimas": VELAS_MINIMAS}
@@ -1790,7 +1792,7 @@ def procesar_senales(senales):
                         seg_senal(ticker, info, tipo, d, s["df"], "sombra", "filtro_diario", filtro_seg)
                         continue
                     lado = "encima" if cfg["direccion"] == "UP" else "debajo"
-                    filtro_txt = f"✅ Precio por {lado} de la EMA 200 diaria ({fmt_precio(ema_d)})"
+                    filtro_txt = f"✅ Precio por {lado} de la SMA 200 diaria ({fmt_precio(ema_d)})"
                 else:
                     filtro_txt = "⚪ Sin historial diario suficiente para confirmar"
                     filtro_seg = {"estado": "sin_datos"}
@@ -1860,7 +1862,7 @@ def construir_embed(s, filtro_txt, texto_ia, fuentes, niveles):
         {"name": "📊 RSI", "value": f"`{d['rsi']:.0f}`", "inline": True},
         {"name": "📈 Estocástico", "value": f"`{stoch}`", "inline": True},
         {"name": "🔊 Volumen", "value": f"`{vol}`", "inline": True},
-        {"name": "📏 Distancia EMA 200", "value": f"`{d['dist_200']:+.1f}%`", "inline": True},
+        {"name": "📏 Distancia SMA 200", "value": f"`{d['dist_200']:+.1f}%`", "inline": True},
         {"name": "🌊 ATR", "value": f"`{fmt_precio(d['atr'])}`", "inline": True},
     ]
     if niveles:
@@ -1870,7 +1872,7 @@ def construir_embed(s, filtro_txt, texto_ia, fuentes, niveles):
             {"name": "🎯 Objetivo orientativo", "value": f"`{fmt_precio(obj)}` ({(obj - p) / p * 100:+.1f}%)", "inline": True},
             {"name": "⚖️ Riesgo/beneficio", "value": f"`1 : {OBJETIVO_ATR / STOP_ATR:.1f}`", "inline": True},
         ]
-    campos.append({"name": "〰️ Medias (EMA)",
+    campos.append({"name": "〰️ Medias (SMA)",
                    "value": f"6: `{fmt_precio(d['ema6'])}` · 70: `{fmt_precio(d['ema70'])}` · 200: `{fmt_precio(d['ema200'])}`",
                    "inline": False})
     try:
@@ -1969,7 +1971,7 @@ def main():
             "color": 0x38BDF8,
             "fields": [
                 {"name": "📦 Lista", "value": "\n".join(f"{g}: **{n}**" for g, n in resumen.items()), "inline": False},
-                {"name": "📐 Reglas", "value": "Triple EMA (6, 70, 200) con pendiente · Filtro diario · Stop/Objetivo por ATR",
+                {"name": "📐 Reglas", "value": "Triple SMA (6, 70, 200) con pendiente · Filtro diario · Stop/Objetivo por ATR",
                  "inline": False},
                 {"name": "🏦 IA", "value": f"{MODELO_IA if client_ia else 'desactivada'} · opiniones reales con fuentes",
                  "inline": False},

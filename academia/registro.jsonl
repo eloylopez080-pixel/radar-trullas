@@ -37,3 +37,5 @@
 {"clave":"llamada|rsi|3","t":"2026-12-19T22:22:54Z","ts":1797718974.0635898,"dia":"2026-12-19","id":"rsi"}
 {"clave":"rechazada|rsi|3","t":"2026-12-19T22:22:55Z","ts":1797718975.6169958,"dia":"2026-12-19","id":"rsi","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['12', '16', '2026']"}
 {"clave":"abandonada|rsi","t":"2026-12-19T22:22:55Z","ts":1797718975.6190846,"dia":"2026-12-19","id":"rsi","motivo":"demasiadas respuestas rechazadas"}
+{"clave":"llamada|atr_stop_objetivo|1","t":"2026-12-20T04:52:27Z","ts":1797742347.15495,"dia":"2026-12-20","id":"atr_stop_objetivo"}
+{"clave":"rechazada|atr_stop_objetivo|1","t":"2026-12-20T04:52:28Z","ts":1797742348.7165778,"dia":"2026-12-20","id":"atr_stop_objetivo","motivo":"'ejemplo' menciona al bot («bot»): debe ser general"}

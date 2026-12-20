@@ -92,8 +92,16 @@ def _canon(txt):
     return f"{v:g}"
 
 
+_FECHA = re.compile(r"\b\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{2,4}\b"
+                    r"|\b\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)"
+                    r"(?:\s+de\s+\d{4})?", re.IGNORECASE)
+
+
 def _numeros(texto):
-    return {c for c in (_canon(m) for m in re.findall(r"\d+(?:[.,]\d+)?", texto or "")) if c is not None}
+    """Números de un texto. Las FECHAS (16/12/2026, 16 de diciembre de 2026) no cuentan como datos: la IA suele repetir la fecha
+    del aviso que ve en el contexto y eso no es un dato inventado (así rechazaba explicaciones válidas)."""
+    texto = _FECHA.sub(" ", texto or "")
+    return {c for c in (_canon(m) for m in re.findall(r"\d+(?:[.,]\d+)?", texto)) if c is not None}
 
 
 def _fmt(v):
@@ -249,7 +257,7 @@ _NO_IMPLEMENTADO = re.compile(
     r"machine learning|aprendizaje autom[aá]tico|redes? neuronales?|backtest(ing)?|inteligencia artificial predice|"
     r"ejecuta (autom[aá]ticamente )?([oó]rdenes|operaciones)|opera (autom[aá]ticamente|solo)|compra y vende|coloca [oó]rdenes|"
     r"predice|predicci[oó]n|pronostica|ballenas?|acumulaci[oó]n institucional|smart money|dinero inteligente|soportes?|resistencias?|"
-    r"divergencias?|patr[oó]n(es)? (de velas|chartistas?)|velas japonesas|candlestick|medias m[oó]viles simples|sma|"
+    r"divergencias?|patr[oó]n(es)? (de velas|chartistas?)|velas japonesas|candlestick|medias m[oó]viles exponenciales|ema|"
     r"order ?book|libro de [oó]rdenes|sentimiento en redes|an[aá]lisis fundamental propio)\b", re.I)
 
 _ENLACES = re.compile(r"(https?://|www\.|discord\.gg|@|<#|<@|\]\()", re.I)
@@ -478,7 +486,7 @@ def construir_prompt(entrada, hechos, ctx_lineas=None):
         "3. \"como_lo_usa_radar\": solo con los HECHOS VERIFICADOS; sin números que no estén en ellos; sin inventar indicadores ni capacidades "
         "(el bot no ejecuta operaciones, no predice, no hace backtesting).",
         "4. \"ejemplo\": una situación inventada con números redondos (\"Imagina un activo a 100 €...\"). Deja claro que es hipotética.",
-        "5. \"en_esta_alerta\": solo si hay CONTEXTO REAL; una o dos frases con datos exactos de ese contexto, sin cálculos propios. Si no hay contexto, \"\".",
+        "5. \"en_esta_alerta\": solo si hay CONTEXTO REAL; una o dos frases con datos exactos de ese contexto, sin cálculos propios y SIN escribir fechas. Si no hay contexto, \"\".",
         "6. Distingue hechos (lo que hace el bot y los datos), interpretaciones (\"suele interpretarse como...\") y ejemplos hipotéticos.",
         "7. Nunca presentes una señal como ganancia segura ni digas que una operación es buena porque haya saltado una alerta. "
         "No des órdenes (compra, vende), ni recomendaciones, ni predicciones de precio.",
@@ -629,7 +637,7 @@ class Academy:
             cand.setdefault("mfe_mae", None)
         if (self.estado.get("fng") or {}).get("zona") in ("miedo", "codicia"):
             cand.setdefault("miedo_codicia", None)
-        if all(x in resueltos for x in ("ema_tendencia", "atr_stop_objetivo")):
+        if all(x in resueltos for x in ("sma_tendencia", "atr_stop_objetivo")):
             cand.setdefault("tendencia_vs_volatilidad", None)
         for e in cat.NOVEDADES:
             cand.setdefault(e["id"], None)
@@ -702,8 +710,8 @@ class Academy:
         extra_titulos = {"COMPRA": "Análisis del canal COMPRAS (corte alcista que cumple los criterios)", "REBOTE": "Posible rebote tras una caída fuerte"}
         titulo = extra_titulos.get(ctx.get("tipo")) or getattr(self.bot, "TIPOS", {}).get(ctx.get("tipo"), {}).get("titulo", ctx.get("tipo"))
         lineas = [f"Aviso: {titulo}. Activo: {ctx['activo']}. Fecha: {ctx['fecha']}."]
-        etiquetas = [("precio", "precio"), ("ema6", "EMA 6"), ("ema70", "EMA 70"), ("ema200", "EMA 200"), ("rsi", "RSI"), ("atr", "ATR"),
-                     ("vol_ratio", "volumen (veces su media)"), ("dist_200", "distancia a la EMA 200 (%)"), ("dist_6_70", "distancia EMA 6-EMA 70 (%)"),
+        etiquetas = [("precio", "precio"), ("ema6", "SMA 6"), ("ema70", "SMA 70"), ("ema200", "SMA 200"), ("rsi", "RSI"), ("atr", "ATR"),
+                     ("vol_ratio", "volumen (veces su media)"), ("dist_200", "distancia a la SMA 200 (%)"), ("dist_6_70", "distancia SMA 6-SMA 70 (%)"),
                      ("caida", "caída desde el máximo de 30 días (%)"), ("maximo", "máximo de 30 días"), ("minimo", "mínimo reciente"),
                      ("rsi_min", "RSI mínimo reciente"), ("rebote_min", "subida desde el mínimo (%)")]
         lineas.append(" · ".join(f"{n} {_fmt(d[k])}" for k, n in etiquetas if k in d))
@@ -717,7 +725,7 @@ class Academy:
             lineas.append(f"Criterios de COMPRAS cumplidos: {ctx['puntos'][0]} de {ctx['puntos'][1]}")
             nums |= _numeros_valor(ctx["puntos"][0]) | _numeros_valor(ctx["puntos"][1])
         if ctx.get("filtro_ok"):
-            lineas.append("El filtro diario se cumplía (precio diario del lado correcto de la EMA 200 diaria)")
+            lineas.append("El filtro diario se cumplía (precio diario del lado correcto de la SMA 200 diaria)")
         return lineas, nums, origen
 
     # ---------- revisión ----------

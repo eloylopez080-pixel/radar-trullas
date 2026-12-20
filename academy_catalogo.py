@@ -66,9 +66,9 @@ def _tf(bot):
 
 
 def _emas(bot):
-    pares = re.findall(r'df\["EMA(\d+)"\]\s*=\s*c\.ewm\(span=(\d+)', _src(bot, "calcular_indicadores"))
+    pares = re.findall(r'df\["EMA(\d+)"\]\s*=\s*c\.rolling\((\d+)\)\.mean\(\)', _src(bot, "calcular_indicadores"))
     if len(pares) != 3 or any(a != b for a, b in pares):
-        raise FichaInvalida("las EMA del bot ya no son las tres de siempre")
+        raise FichaInvalida("las medias simples (SMA) del bot ya no son las tres de siempre")
     return [int(b) for _, b in pares]
 
 
@@ -82,11 +82,11 @@ def ficha_ema(bot):
     _exige(bot, "detectar_senal", r"u, a, h3 = df\.iloc\[-1\], df\.iloc\[-2\], df\.iloc\[-4\]")
     _exige(bot, "velas_cerradas", r"df = df\.iloc\[:-1\]")
     return [
-        f"Calcula tres medias móviles exponenciales (EMA) sobre el precio de cierre: de {c}, {l} y {g} velas.",
+        f"Calcula tres medias móviles simples (SMA) sobre el precio de cierre: de {c}, {l} y {g} velas.",
         f"Las velas son de {_tf(bot)}.",
-        f"Para una señal alcista exige: precio por encima de la EMA {g}, EMA {l} por encima de la EMA {g}, y las EMA {l} y {g} "
+        f"Para una señal alcista exige: precio por encima de la SMA {g}, SMA {l} por encima de la SMA {g}, y las SMA {l} y {g} "
         f"más altas que hace 3 velas (es decir, subiendo).",
-        "Para una señal bajista exige lo contrario (precio y EMA 70 por debajo de la EMA 200, y ambas bajando).",
+        "Para una señal bajista exige lo contrario (precio y SMA 70 por debajo de la SMA 200, y ambas bajando).",
         "Solo mira velas ya cerradas.",
     ]
 
@@ -99,15 +99,15 @@ def _cruce(bot, alcista):
         _exige(bot, "detectar_senal", r"ema6_prev >= ema70_prev and ema6 < ema70 and ema6 < ema6_prev")
     _exige(bot, "criterios_compra", r"def criterios_compra")
     h = [
-        (f"Avisa de un corte {'alcista' if alcista else 'bajista'} cuando, en la última vela cerrada, la EMA {c} cruza "
-         f"{'por encima' if alcista else 'por debajo'} de la EMA {l} (en la vela anterior estaba "
-         f"{'igual o por debajo' if alcista else 'igual o por encima'}) y además la EMA {c} se mueve en esa misma dirección."),
-        f"El cruce solo cuenta si se cumple la estructura {'alcista' if alcista else 'bajista'} con la EMA {g} (precio y EMA {l} "
+        (f"Avisa de un corte {'alcista' if alcista else 'bajista'} cuando, en la última vela cerrada, la SMA {c} cruza "
+         f"{'por encima' if alcista else 'por debajo'} de la SMA {l} (en la vela anterior estaba "
+         f"{'igual o por debajo' if alcista else 'igual o por encima'}) y además la SMA {c} se mueve en esa misma dirección."),
+        f"El cruce solo cuenta si se cumple la estructura {'alcista' if alcista else 'bajista'} con la SMA {g} (precio y SMA {l} "
         f"del lado correcto, y ambas medias largas en la dirección del cruce).",
         "El aviso lleva stop y objetivo orientativos calculados con el ATR.",
     ]
     if getattr(bot, "FILTRO_DIARIO_1D", False):
-        h.append("Antes de enviar el aviso aplica un filtro con la tendencia diaria (EMA 200 en velas de 1 día); "
+        h.append("Antes de enviar el aviso aplica un filtro con la tendencia diaria (SMA 200 en velas de 1 día); "
                  "si el filtro no se cumple, el aviso no se envía.")
     if alcista:
         h.append("Cuando se envía un corte alcista, el bot comprueba además si cumple los criterios del canal de COMPRAS.")
@@ -165,7 +165,7 @@ def ficha_volumen(bot):
         f"Compara el volumen de la última vela con la media de las últimas {ventana} velas de esa misma franja horaria.",
         f"Avisa de volumen inusual cuando el volumen es al menos {_n(mult)} veces esa media, la vela es alcista (cierra por encima "
         f"de su apertura), cierra en la mitad alta de su rango (al menos el {_n(float(mitad) * 100)} % del recorrido) y se cumple la "
-        f"estructura alcista con la EMA 200.",
+        f"estructura alcista con la SMA 200.",
         f"No repite el aviso del mismo activo hasta pasadas {_attr(bot, 'ENFRIAMIENTO_VOLUMEN_HORAS')} horas.",
         "El aviso lleva stop y objetivo orientativos y deja escrito que no indica quién compra ni por qué.",
     ]
@@ -181,9 +181,9 @@ def ficha_preaviso(bot):
     if tipos["PRE_UP"]["niveles"]:
         raise FichaInvalida("los pre-avisos ya llevan niveles")
     return [
-        f"Avisa de un pre-aviso cuando la EMA 6 y la EMA 70 están a menos del {_n(u)} % de distancia, se están acercando y la EMA 6 "
-        f"se mueve hacia la EMA 70, con la estructura de tendencia a favor.",
-        "Un pre-aviso alcista tiene la EMA 6 todavía por debajo de la EMA 70; uno bajista, por encima.",
+        f"Avisa de un pre-aviso cuando la SMA 6 y la SMA 70 están a menos del {_n(u)} % de distancia, se están acercando y la SMA 6 "
+        f"se mueve hacia la SMA 70, con la estructura de tendencia a favor.",
+        "Un pre-aviso alcista tiene la SMA 6 todavía por debajo de la SMA 70; uno bajista, por encima.",
         "Todavía NO es un corte: el cruce puede no producirse. No lleva stop ni objetivo.",
         f"No repite el pre-aviso del mismo activo hasta pasadas {_attr(bot, 'ENFRIAMIENTO_PREAVISO_HORAS')} horas.",
     ]
@@ -193,12 +193,12 @@ def ficha_filtro_diario(bot):
     if not getattr(bot, "FILTRO_DIARIO_1D", False):
         raise FichaInvalida("el filtro diario está desactivado")
     _exige(bot, "procesar_senales", r'ok = precio_d > ema_d if cfg\["direccion"\] == "UP" else precio_d < ema_d')
-    n = _exige(bot, "tendencia_diaria", r"cierre\.ewm\(span=(\d+), adjust=False\)").group(1)
+    n = _exige(bot, "tendencia_diaria", r"cierre\.rolling\((\d+)\)\.mean\(\)").group(1)
     minimo = _exige(bot, "tendencia_diaria", r"len\(cierre\) >= (\d+)").group(1)
     _exige(bot, "procesar_senales", r"FILTRO_DIARIO_1D and MINUTOS_TF < 1440")
     return [
-        f"Si las velas del bot son menores de un día, antes de enviar un aviso mira la EMA {n} calculada con velas de 1 día.",
-        f"En un aviso alcista exige que el precio diario esté por encima de esa EMA {n} diaria; en uno bajista, por debajo.",
+        f"Si las velas del bot son menores de un día, antes de enviar un aviso mira la SMA {n} calculada con velas de 1 día.",
+        f"En un aviso alcista exige que el precio diario esté por encima de esa SMA {n} diaria; en uno bajista, por debajo.",
         "Si no se cumple, el aviso NO se envía. El aviso enviado muestra una línea «Filtro diario» con el resultado.",
         f"Si no hay al menos {minimo} velas diarias, el aviso sale igualmente con la nota «sin historial diario suficiente».",
     ]
@@ -229,7 +229,7 @@ def ficha_rebote(bot):
     return [
         f"Vigila activos que han caído al menos un {_n(accion)} % (acciones) o un {_n(cripto)} % (criptomonedas) desde su máximo de 30 días.",
         f"Pide dos cosas más: que el RSI haya llegado a {sobrev} o menos en las últimas {ult} velas (sobreventa) y que ahora haya señales de "
-        f"giro: el RSI sube al menos {subida} puntos, la última vela es alcista, el precio recupera la EMA 6 y ha subido entre el {_n(lo)} % "
+        f"giro: el RSI sube al menos {subida} puntos, la última vela es alcista, el precio recupera la SMA 6 y ha subido entre el {_n(lo)} % "
         f"y el {_n(hi)} % desde el mínimo reciente.",
         f"No repite el aviso del mismo activo hasta pasadas {_attr(bot, 'ENFRIAMIENTO_REBOTE_HORAS')} horas.",
         "Es un aviso de posible rebote, no una señal de compra.",
@@ -255,7 +255,7 @@ def ficha_tendencia_volatilidad(bot):
         raise FichaInvalida("el ATR ya interviene en la detección de señales")
     c, l, g = _emas(bot)
     return [
-        f"La tendencia se mide con las EMA de {c}, {l} y {g} velas (dirección y posición del precio respecto a ellas).",
+        f"La tendencia se mide con las SMA de {c}, {l} y {g} velas (dirección y posición del precio respecto a ellas).",
         "La volatilidad se muestra con el ATR (cuánto suele moverse el precio por vela); el ATR no indica dirección.",
         "El ATR solo se usa para calcular los niveles orientativos de stop y objetivo, no para decidir si hay señal.",
     ]
@@ -325,61 +325,61 @@ def ficha_general(fragmento, que_no_calcula):
 # disparos: eventos que añaden el concepto a la cola ("alerta:TIPO", "alerta:*", "alerta:niveles", "alerta:filtro", "texto:...").
 # aviso: frase FIJA (escrita a mano) que siempre acompaña a la explicación, diga lo que diga la IA.
 CONCEPTOS = [
-    dict(id="ema_tendencia", titulo="¿Qué es una media móvil exponencial (EMA)?", tipo="radar", categoria="tendencia", prioridad=10,
+    dict(id="sma_tendencia", titulo="¿Qué es una media móvil simple (SMA)?", tipo="radar", categoria="tendencia", prioridad=10,
          requiere=[], disparos=["alerta:*"], contexto=True, ficha=ficha_ema,
-         referencia="Una media móvil exponencial (EMA) es una media del precio de cierre que da más peso a las velas recientes, así que reacciona "
-                    "antes que una media simple. Una EMA corta reacciona deprisa y una larga es más lenta.",
+         referencia="Una media móvil simple (SMA) es la media aritmética del precio de cierre de las últimas N velas: todas pesan lo mismo, "
+                    "así que es más suave y lenta que una exponencial. Una SMA corta reacciona antes y una larga es más lenta.",
          aviso="Una media móvil describe lo que ya ha pasado con el precio; no anticipa lo que hará."),
-    dict(id="cruce_alcista", titulo="¿Qué significa un cruce alcista?", tipo="radar", categoria="tendencia", prioridad=20,
-         requiere=["ema_tendencia"], disparos=["alerta:CORTE_UP"], contexto=True, ficha=ficha_cruce_alcista,
+    dict(id="cruce_alcista_v2", titulo="¿Qué significa un cruce alcista?", tipo="radar", categoria="tendencia", prioridad=20,
+         requiere=["sma_tendencia"], disparos=["alerta:CORTE_UP"], contexto=True, ficha=ficha_cruce_alcista,
          referencia="Un cruce alcista de medias ocurre cuando una media rápida pasa por encima de una más lenta: indica que el precio reciente "
                     "se está moviendo por encima del precio de más largo plazo.",
          aviso="Un cruce alcista no garantiza que el precio siga subiendo: a veces es una falsa señal y el precio vuelve a caer."),
-    dict(id="cruce_bajista", titulo="¿Qué significa un cruce bajista?", tipo="radar", categoria="tendencia", prioridad=21,
-         requiere=["ema_tendencia"], disparos=["alerta:CORTE_DOWN"], contexto=True, ficha=ficha_cruce_bajista,
+    dict(id="cruce_bajista_v2", titulo="¿Qué significa un cruce bajista?", tipo="radar", categoria="tendencia", prioridad=21,
+         requiere=["sma_tendencia"], disparos=["alerta:CORTE_DOWN"], contexto=True, ficha=ficha_cruce_bajista,
          referencia="Un cruce bajista de medias ocurre cuando una media rápida pasa por debajo de una más lenta: indica que el precio reciente "
                     "se está moviendo por debajo del precio de más largo plazo.",
          aviso="Un cruce bajista no garantiza que el precio siga cayendo: a veces es una falsa señal y el precio rebota."),
-    dict(id="rsi", titulo="¿Qué es el RSI?", tipo="radar", categoria="indicador", prioridad=30,
-         requiere=["ema_tendencia"], disparos=["alerta:*"], contexto=True, ficha=ficha_rsi,
+    dict(id="rsi_v2", titulo="¿Qué es el RSI?", tipo="radar", categoria="indicador", prioridad=30,
+         requiere=["sma_tendencia"], disparos=["alerta:*"], contexto=True, ficha=ficha_rsi,
          referencia="El RSI (índice de fuerza relativa) es un indicador entre 0 y 100 que compara las subidas y bajadas recientes del precio. "
                     "Valores altos indican que ha subido mucho y valores bajos que ha caído mucho en el periodo reciente.",
          aviso="Un RSI alto o bajo no predice por sí solo un giro: en tendencias fuertes puede mantenerse alto o bajo durante mucho tiempo."),
     dict(id="atr_stop_objetivo", titulo="¿Qué es el ATR y cómo se usan el stop y el objetivo?", tipo="radar", categoria="volatilidad", prioridad=40,
-         requiere=["ema_tendencia"], disparos=["alerta:niveles"], contexto=True, ficha=ficha_atr,
+         requiere=["sma_tendencia"], disparos=["alerta:niveles"], contexto=True, ficha=ficha_atr,
          referencia="El ATR (rango verdadero medio) mide la volatilidad: cuánto suele moverse el precio de un activo por vela. Un stop es un "
                     "nivel de precio en el que se acepta que la idea ha fallado y un objetivo es un nivel donde se esperaría salir con ganancia.",
          aviso="Un ATR alto solo indica que el precio se mueve mucho; no significa que vaya a subir. Y un stop o un objetivo orientativos no garantizan nada."),
     dict(id="volumen_inusual", titulo="¿Qué es un volumen inusual?", tipo="radar", categoria="volumen", prioridad=50,
-         requiere=["ema_tendencia"], disparos=["alerta:BALLENA"], contexto=True, ficha=ficha_volumen,
+         requiere=["sma_tendencia"], disparos=["alerta:BALLENA"], contexto=True, ficha=ficha_volumen,
          referencia="El volumen es la cantidad negociada en una vela. Un volumen inusual es uno muy superior al habitual en ese momento; "
                     "indica mucha actividad, pero no dice quién compra ni por qué.",
          aviso="Un volumen alto indica actividad, no la intención de nadie: puede deberse a una noticia, a ventas forzadas o a simple ruido."),
     dict(id="preaviso", titulo="¿Qué es un pre-aviso?", tipo="radar", categoria="tendencia", prioridad=60,
-         requiere=["cruce_alcista"], disparos=["alerta:PRE_UP", "alerta:PRE_DOWN"], contexto=True, ficha=ficha_preaviso,
+         requiere=["cruce_alcista_v2"], disparos=["alerta:PRE_UP", "alerta:PRE_DOWN"], contexto=True, ficha=ficha_preaviso,
          referencia="Un pre-aviso avisa de que dos medias móviles se están acercando y podrían cruzarse pronto. Es una alerta temprana, no una confirmación.",
          aviso="Muchos pre-avisos no terminan en cruce: el precio puede girar y las medias volver a separarse."),
     dict(id="filtro_diario", titulo="¿Qué es un filtro de tendencia diaria?", tipo="radar", categoria="filtro", prioridad=70,
-         requiere=["ema_tendencia"], disparos=["alerta:filtro"], contexto=True, ficha=ficha_filtro_diario,
+         requiere=["sma_tendencia"], disparos=["alerta:filtro"], contexto=True, ficha=ficha_filtro_diario,
          referencia="Un filtro de tendencia consiste en comprobar la dirección en un plazo más largo (aquí, velas de un día) antes de dar por buena "
                     "una señal de un plazo más corto. Sirve para no ir contra la tendencia grande.",
          aviso="Pasar el filtro no convierte la señal en buena: solo indica que la tendencia de fondo no la contradice."),
     dict(id="criterios_compra", titulo="¿Qué son los criterios de COMPRAS?", tipo="radar", categoria="compras", prioridad=80,
-         requiere=["cruce_alcista", "rsi"], disparos=["alerta:COMPRA"], contexto=True, ficha=ficha_criterios_compra,
+         requiere=["cruce_alcista_v2", "rsi_v2"], disparos=["alerta:COMPRA"], contexto=True, ficha=ficha_criterios_compra,
          referencia="Una lista de criterios es una forma de revisar varias condiciones a la vez antes de dar importancia a una señal. "
                     "Cuantas más se cumplen, más «limpia» es la señal según esas reglas, pero eso no es una predicción.",
          aviso="Cumplir los criterios no hace que una operación sea buena: es un filtro de calidad, no una recomendación ni una predicción."),
     dict(id="rebote", titulo="¿Qué es un posible rebote?", tipo="radar", categoria="tendencia", prioridad=90,
-         requiere=["rsi"], disparos=["alerta:REBOTE"], contexto=True, ficha=ficha_rebote,
+         requiere=["rsi_v2"], disparos=["alerta:REBOTE"], contexto=True, ficha=ficha_rebote,
          referencia="Un rebote es una subida del precio tras una caída fuerte. Puede ser el inicio de una recuperación o solo una pausa dentro de una tendencia bajista.",
          aviso="Una caída fuerte no implica que vaya a haber rebote: el precio puede seguir cayendo («cuchillo cayendo»)."),
     dict(id="estocastico", titulo="¿Qué es el estocástico?", tipo="radar", categoria="indicador", prioridad=95,
-         requiere=["rsi"], disparos=["alerta:*"], contexto=True, ficha=ficha_estocastico,
+         requiere=["rsi_v2"], disparos=["alerta:*"], contexto=True, ficha=ficha_estocastico,
          referencia="El estocástico es un indicador entre 0 y 100 que sitúa el cierre actual dentro del rango de precios de las últimas velas: "
                     "cerca de 100 significa que cierra cerca de su máximo reciente y cerca de 0, de su mínimo reciente.",
          aviso="Como el RSI, un estocástico extremo no anuncia por sí solo un cambio de dirección."),
     dict(id="tendencia_vs_volatilidad", titulo="¿Qué diferencia hay entre tendencia y volatilidad?", tipo="radar", categoria="volatilidad", prioridad=100,
-         requiere=["ema_tendencia", "atr_stop_objetivo"], disparos=["auto"], contexto=False, ficha=ficha_tendencia_volatilidad,
+         requiere=["sma_tendencia", "atr_stop_objetivo"], disparos=["auto"], contexto=False, ficha=ficha_tendencia_volatilidad,
          referencia="La tendencia es la dirección general del precio (sube, baja o se mueve de lado). La volatilidad es cuánto se mueve el precio, "
                     "sea hacia arriba o hacia abajo. Un activo puede ser muy volátil sin tener tendencia, y tener tendencia con poca volatilidad.",
          aviso="Mucha volatilidad no implica tendencia alcista ni bajista, y una tendencia clara no implica movimientos pequeños."),
@@ -395,13 +395,13 @@ CONCEPTOS = [
          aviso="El miedo o la codicia extremos pueden durar semanas; el índice por sí solo no marca el momento de comprar ni de vender."),
     # --- conceptos generales: el bot NO los calcula; solo se explican si el análisis de IA de una alerta los menciona
     dict(id="divergencia_rsi", titulo="¿Qué es una divergencia del RSI?", tipo="general", categoria="indicador", prioridad=200,
-         requiere=["rsi"], disparos=["texto:diverg"], contexto=False, ficha=ficha_general("diverg", "divergencias"),
+         requiere=["rsi_v2"], disparos=["texto:diverg"], contexto=False, ficha=ficha_general("diverg", "divergencias"),
          palabras=r"diverg", mencion="divergencia",
          referencia="Hay divergencia cuando el precio y un indicador como el RSI dicen cosas distintas: por ejemplo, el precio marca un máximo más alto "
                     "pero el RSI marca un máximo más bajo. Se interpreta como señal de que el impulso se está debilitando.",
          aviso="Una divergencia puede tardar mucho en resolverse o no resolverse nunca: no es una señal de giro segura."),
     dict(id="ruptura_resistencia", titulo="¿Qué significa una ruptura de resistencia?", tipo="general", categoria="tendencia", prioridad=210,
-         requiere=["ema_tendencia"], disparos=["texto:resistencia"], contexto=False, ficha=ficha_general("resisten", "resistencias ni soportes"),
+         requiere=["sma_tendencia"], disparos=["texto:resistencia"], contexto=False, ficha=ficha_general("resisten", "resistencias ni soportes"),
          palabras=r"resistencia|ruptura", mencion="ruptura de resistencia",
          referencia="Una resistencia es un nivel de precio donde las subidas suelen frenarse. Se habla de ruptura cuando el precio lo supera con claridad, "
                     "lo que a veces se interpreta como que el movimiento al alza puede continuar.",
@@ -413,7 +413,7 @@ CONCEPTOS = [
                     "esperando que la subida continuara.",
          aviso="Una falsa ruptura solo se sabe que lo era después de que ocurra; por eso conviene esperar confirmación y limitar el riesgo."),
     dict(id="tendencia_debilitada", titulo="¿Qué significa una tendencia debilitada?", tipo="general", categoria="tendencia", prioridad=230,
-         requiere=["ema_tendencia"], disparos=["texto:debil"], contexto=False, ficha=ficha_general("debil", "una «tendencia debilitada»"),
+         requiere=["sma_tendencia"], disparos=["texto:debil"], contexto=False, ficha=ficha_general("debil", "una «tendencia debilitada»"),
          palabras=r"(tendencia|impulso|subida|ca[ií]da) (se )?(debilit|agot)|pierde fuerza|perdiendo fuerza|p[eé]rdida de fuerza",
          mencion="tendencia debilitada",
          referencia="Se dice que una tendencia se debilita cuando sigue en la misma dirección pero cada vez con menos fuerza: movimientos más cortos, menos volumen "

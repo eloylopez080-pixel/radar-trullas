@@ -564,3 +564,5 @@
 {"v":1,"ev":"h","id":"BTCUSDT|PRE_DOWN|2026-12-20T12:00:00","h":1,"ret_pct":-1.05683,"ref_pct":0.159889,"entrada":46382.87,"cierre":46873.06,"vela_h":"2026-12-20T16:00:00","evaluada_utc":"2026-12-20T20:04:35Z"}
 {"v":1,"ev":"h","id":"UUSDT|PRE_UP|2026-12-20T12:00:00","h":1,"ret_pct":0.00599658,"ref_pct":-0.000300787,"entrada":1.00057,"cierre":1.00063,"vela_h":"2026-12-20T16:00:00","evaluada_utc":"2026-12-20T20:04:35Z"}
 {"v":1,"ev":"h","id":"FETUSDT|PRE_DOWN|2026-12-20T12:00:00","h":1,"ret_pct":0.598086,"ref_pct":0.195248,"entrada":0.0836,"cierre":0.0831,"vela_h":"2026-12-20T16:00:00","evaluada_utc":"2026-12-20T20:04:35Z"}
+{"v":1,"ev":"h","id":"SENTUSDT|CORTE_UP|2026-12-16T20:00:00","h":12,"ret_pct":1.18827,"ref_pct":0.737799,"entrada":0.02693,"cierre":0.02725,"vela_h":"2026-12-18T20:00:00","evaluada_utc":"2026-12-20T20:06:27Z"}
+{"v":1,"ev":"h","id":"SENTUSDT|COMPRA|2026-12-16T20:00:00","h":12,"ret_pct":1.18827,"ref_pct":0.737799,"entrada":0.02693,"cierre":0.02725,"vela_h":"2026-12-18T20:00:00","evaluada_utc":"2026-12-20T20:06:27Z"}

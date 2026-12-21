@@ -809,3 +809,4 @@
 {"v":1,"ev":"h","id":"DODOUSDT|VOLUMEN_INUSUAL|2026-12-21T04:00:00","h":3,"ret_pct":0.555556,"ref_pct":0.667672,"entrada":0.0396,"cierre":0.03982,"vela_h":"2026-12-21T16:00:00","evaluada_utc":"2026-12-21T20:03:22Z"}
 {"v":1,"ev":"h","id":"HBARUSDT|PRE_DOWN|2026-12-21T04:00:00","h":3,"ret_pct":3.61524,"ref_pct":0.38683,"entrada":0.04647,"cierre":0.04479,"vela_h":"2026-12-21T16:00:00","evaluada_utc":"2026-12-21T20:03:22Z"}
 {"v":1,"ev":"h","id":"XRPUSDT|CORTE_DOWN|2026-12-21T12:00:00","h":1,"ret_pct":-0.080032,"ref_pct":0.15851,"entrada":0.7497,"cierre":0.7503,"vela_h":"2026-12-21T16:00:00","evaluada_utc":"2026-12-21T20:03:22Z"}
+{"v":1,"ev":"h","id":"IBE.MC|VOLUMEN_INUSUAL|2026-12-21T13:00:00","h":1,"ret_pct":0.25608,"ref_pct":0.0373316,"entrada":23.43,"cierre":23.49,"vela_h":"2026-12-21T17:00:00","evaluada_utc":"2026-12-21T20:22:36Z"}

@@ -56,3 +56,5 @@
 {"clave":"llamada|rsi_v2|1","t":"2026-12-21T06:42:39Z","ts":1797835359.6835284,"dia":"2026-12-21","id":"rsi_v2"}
 {"clave":"rechazada|rsi_v2|1","t":"2026-12-21T06:42:41Z","ts":1797835361.6617742,"dia":"2026-12-21","id":"rsi_v2","motivo":"predicción o promesa sin negar: «Si sus últimas velas son de fuertes subidas consecutivas, su RSI subirá y se ace»"}
 {"clave":"llamada|rsi_v2|2","t":"2026-12-21T13:12:31Z","ts":1797858751.5347726,"dia":"2026-12-21","id":"rsi_v2"}
+{"clave":"llamada|rsi_v2|3","t":"2026-12-21T16:22:42Z","ts":1797870162.647891,"dia":"2026-12-21","id":"rsi_v2"}
+{"clave":"rechazada|rsi_v2|3","t":"2026-12-21T16:22:45Z","ts":1797870165.3038216,"dia":"2026-12-21","id":"rsi_v2","motivo":"predicción o promesa sin negar: «Su RSI subirá rápidamente y se acercará a 80, lo que indicaría que ha subido muc»"}

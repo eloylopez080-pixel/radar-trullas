@@ -725,3 +725,8 @@
 {"v":1,"ev":"h","id":"XRPUSDT|PRE_DOWN|2026-12-21T00:00:00","h":3,"ret_pct":2.11488,"ref_pct":0.445784,"entrada":0.766,"cierre":0.7498,"vela_h":"2026-12-21T12:00:00","evaluada_utc":"2026-12-21T16:03:08Z"}
 {"v":1,"ev":"h","id":"XRPUSDT|PRE_DOWN|2026-12-21T08:00:00","h":1,"ret_pct":1.26416,"ref_pct":0.154151,"entrada":0.7594,"cierre":0.7498,"vela_h":"2026-12-21T12:00:00","evaluada_utc":"2026-12-21T16:03:08Z"}
 {"v":1,"ev":"h","id":"HBARUSDT|CORTE_DOWN|2026-12-21T08:00:00","h":1,"ret_pct":1.29414,"ref_pct":0.131876,"entrada":0.04559,"cierre":0.045,"vela_h":"2026-12-21T12:00:00","evaluada_utc":"2026-12-21T16:03:08Z"}
+{"v":1,"ev":"h","id":"GRF.MC|REBOTE|2026-12-17T13:00:00","h":6,"ret_pct":4.09305,"ref_pct":-0.145641,"entrada":9.2840004,"cierre":9.6639996,"vela_h":"2026-12-21T13:00:00","evaluada_utc":"2026-12-21T16:22:35Z"}
+{"v":1,"ev":"h","id":"TEF.MC|VOLUMEN_INUSUAL|2026-12-18T13:00:00","h":3,"ret_pct":-0.963387,"ref_pct":0.0497916,"entrada":3.6329999,"cierre":3.598,"vela_h":"2026-12-21T13:00:00","evaluada_utc":"2026-12-21T16:22:35Z"}
+{"v":1,"ev":"h","id":"GRF.MC|REBOTE|2026-12-18T13:00:00","h":3,"ret_pct":0.961137,"ref_pct":-0.0306351,"entrada":9.5719995,"cierre":9.6639996,"vela_h":"2026-12-21T13:00:00","evaluada_utc":"2026-12-21T16:22:35Z"}
+{"v":1,"ev":"h","id":"IBE.MC|VOLUMEN_INUSUAL|2026-12-18T13:00:00","h":3,"ret_pct":-0.467086,"ref_pct":0.122565,"entrada":23.549999,"cierre":23.440001,"vela_h":"2026-12-21T13:00:00","evaluada_utc":"2026-12-21T16:22:35Z"}
+{"v":1,"ev":"h","id":"ITX.MC|PRE_UP|2026-12-18T13:00:00","h":3,"ret_pct":0.271002,"ref_pct":0.027162,"entrada":59.040001,"cierre":59.200001,"vela_h":"2026-12-21T13:00:00","evaluada_utc":"2026-12-21T16:22:35Z"}

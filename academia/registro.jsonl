@@ -58,3 +58,6 @@
 {"clave":"llamada|rsi_v2|2","t":"2026-12-21T13:12:31Z","ts":1797858751.5347726,"dia":"2026-12-21","id":"rsi_v2"}
 {"clave":"llamada|rsi_v2|3","t":"2026-12-21T16:22:42Z","ts":1797870162.647891,"dia":"2026-12-21","id":"rsi_v2"}
 {"clave":"rechazada|rsi_v2|3","t":"2026-12-21T16:22:45Z","ts":1797870165.3038216,"dia":"2026-12-21","id":"rsi_v2","motivo":"predicción o promesa sin negar: «Su RSI subirá rápidamente y se acercará a 80, lo que indicaría que ha subido muc»"}
+{"clave":"llamada|rsi_v2|4","t":"2026-12-21T23:02:59Z","ts":1797894179.4212694,"dia":"2026-12-22","id":"rsi_v2"}
+{"clave":"rechazada|rsi_v2|4","t":"2026-12-21T23:03:02Z","ts":1797894182.24972,"dia":"2026-12-22","id":"rsi_v2","motivo":"campo 'como_lo_usa_radar' demasiado largo (443>420)"}
+{"clave":"abandonada|rsi_v2","t":"2026-12-21T23:03:02Z","ts":1797894182.2538793,"dia":"2026-12-22","id":"rsi_v2","motivo":"demasiadas respuestas rechazadas"}

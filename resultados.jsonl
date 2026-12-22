@@ -936,3 +936,5 @@
 {"v":1,"ev":"h","id":"^FTSE|CORTE_UP|2026-12-22T08:00:00","h":1,"ret_pct":0.343884,"ref_pct":0.00496999,"entrada":10782.72,"cierre":10819.8,"vela_h":"2026-12-22T12:00:00","evaluada_utc":"2026-12-22T16:32:52Z"}
 {"v":1,"ev":"h","id":"^FTSE|COMPRA|2026-12-22T08:00:00","h":1,"ret_pct":0.343884,"ref_pct":0.00496999,"entrada":10782.72,"cierre":10819.8,"vela_h":"2026-12-22T12:00:00","evaluada_utc":"2026-12-22T16:32:52Z"}
 {"v":1,"ev":"h","id":"ROVI.MC|VOLUMEN_INUSUAL|2026-12-22T09:00:00","h":1,"ret_pct":-0.21443,"ref_pct":0.0416844,"entrada":69.949997,"cierre":69.800003,"vela_h":"2026-12-22T13:00:00","evaluada_utc":"2026-12-22T16:32:52Z"}
+{"v":1,"ev":"h","id":"HG=F|PRE_DOWN|2026-12-21T20:00:00","h":3,"ret_pct":0.337897,"ref_pct":0.216947,"entrada":5.4749999,"cierre":5.4565001,"vela_h":"2026-12-22T08:00:00","evaluada_utc":"2026-12-22T17:12:31Z"}
+{"v":1,"ev":"h","id":"FER.MC|VOLUMEN_INUSUAL|2026-12-22T09:00:00","h":1,"ret_pct":0.73658,"ref_pct":-0.033506,"entrada":57.02,"cierre":57.439999,"vela_h":"2026-12-22T13:00:00","evaluada_utc":"2026-12-22T17:12:31Z"}

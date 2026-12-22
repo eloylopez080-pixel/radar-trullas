@@ -904,3 +904,10 @@
 {"v":1,"ev":"h","id":"FETUSDT|REBOTE|2026-12-21T20:00:00","h":3,"ret_pct":0.506329,"ref_pct":-0.659915,"entrada":0.079,"cierre":0.0794,"vela_h":"2026-12-22T08:00:00","evaluada_utc":"2026-12-22T12:01:29Z"}
 {"v":1,"ev":"h","id":"ADAUSDT|CORTE_DOWN|2026-12-22T04:00:00","h":1,"ret_pct":-1.05519,"ref_pct":0.133992,"entrada":0.1232,"cierre":0.1245,"vela_h":"2026-12-22T08:00:00","evaluada_utc":"2026-12-22T12:03:55Z"}
 {"v":1,"ev":"h","id":"SOLUSDT|PRE_DOWN|2026-12-22T04:00:00","h":1,"ret_pct":-0.613927,"ref_pct":0.155675,"entrada":57.01,"cierre":57.36,"vela_h":"2026-12-22T08:00:00","evaluada_utc":"2026-12-22T12:03:55Z"}
+{"v":1,"ev":"h","id":"GRF.MC|REBOTE|2026-12-16T09:00:00","h":12,"ret_pct":4.5844,"ref_pct":-0.321042,"entrada":9.3360004,"cierre":9.7639999,"vela_h":"2026-12-22T09:00:00","evaluada_utc":"2026-12-22T12:23:06Z"}
+{"v":1,"ev":"h","id":"CLNX.MC|VOLUMEN_INUSUAL|2026-12-16T09:00:00","h":12,"ret_pct":-0.414784,"ref_pct":-0.0797059,"entrada":26.52,"cierre":26.41,"vela_h":"2026-12-22T09:00:00","evaluada_utc":"2026-12-22T12:23:06Z"}
+{"v":1,"ev":"h","id":"GRF.MC|REBOTE|2026-12-18T09:00:00","h":6,"ret_pct":2.41241,"ref_pct":-0.112504,"entrada":9.5340004,"cierre":9.7639999,"vela_h":"2026-12-22T09:00:00","evaluada_utc":"2026-12-22T12:23:06Z"}
+{"v":1,"ev":"h","id":"TEF.MC|VOLUMEN_INUSUAL|2026-12-18T09:00:00","h":6,"ret_pct":1.60576,"ref_pct":0.0305142,"entrada":3.612,"cierre":3.6700001,"vela_h":"2026-12-22T09:00:00","evaluada_utc":"2026-12-22T12:23:06Z"}
+{"v":1,"ev":"h","id":"IDR.MC|VOLUMEN_INUSUAL|2026-12-21T09:00:00","h":3,"ret_pct":0.400341,"ref_pct":0.139996,"entrada":69.940002,"cierre":70.220001,"vela_h":"2026-12-22T09:00:00","evaluada_utc":"2026-12-22T12:23:06Z"}
+{"v":1,"ev":"h","id":"AMS.MC|PRE_UP|2026-12-21T17:00:00","h":1,"ret_pct":-0.385106,"ref_pct":0.0256627,"entrada":62.32,"cierre":62.080002,"vela_h":"2026-12-22T09:00:00","evaluada_utc":"2026-12-22T12:23:06Z"}
+{"v":1,"ev":"h","id":"^FCHI|PRE_UP|2026-12-21T17:00:00","h":1,"ret_pct":-0.0810035,"ref_pct":-0.0229495,"entrada":8283.54,"cierre":8276.8301,"vela_h":"2026-12-22T09:00:00","evaluada_utc":"2026-12-22T12:23:06Z"}

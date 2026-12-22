@@ -64,3 +64,5 @@
 {"clave":"llamada|atr_stop_objetivo|3","t":"2026-12-22T02:42:44Z","ts":1797907364.1455865,"dia":"2026-12-22","id":"atr_stop_objetivo"}
 {"clave":"rechazada|atr_stop_objetivo|3","t":"2026-12-22T02:42:53Z","ts":1797907373.7567716,"dia":"2026-12-22","id":"atr_stop_objetivo","motivo":"'ejemplo' menciona al bot («bot»): debe ser general"}
 {"clave":"abandonada|atr_stop_objetivo","t":"2026-12-22T02:42:53Z","ts":1797907373.7586522,"dia":"2026-12-22","id":"atr_stop_objetivo","motivo":"demasiadas respuestas rechazadas"}
+{"clave":"llamada|preaviso|1","t":"2026-12-22T09:12:52Z","ts":1797930772.7843273,"dia":"2026-12-22","id":"preaviso"}
+{"clave":"rechazada|preaviso|1","t":"2026-12-22T09:12:58Z","ts":1797930778.702564,"dia":"2026-12-22","id":"preaviso","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['0.63']"}

@@ -1030,3 +1030,4 @@
 {"v":1,"ev":"h","id":"TEF.MC|VOLUMEN_INUSUAL|2026-12-22T13:00:00","h":1,"ret_pct":-0.10823,"ref_pct":0.0295948,"entrada":3.6960001,"cierre":3.6919999,"vela_h":"2026-12-22T17:00:00","evaluada_utc":"2026-12-22T20:24:18Z"}
 {"v":1,"ev":"h","id":"CLNX.MC|VOLUMEN_INUSUAL|2026-12-22T13:00:00","h":1,"ret_pct":0.0755875,"ref_pct":0.0240032,"entrada":26.459999,"cierre":26.48,"vela_h":"2026-12-22T17:00:00","evaluada_utc":"2026-12-22T20:24:18Z"}
 {"v":1,"ev":"h","id":"ELE.MC|VOLUMEN_INUSUAL|2026-12-22T13:00:00","h":1,"ret_pct":-0.136482,"ref_pct":0.0358607,"entrada":43.959999,"cierre":43.900002,"vela_h":"2026-12-22T17:00:00","evaluada_utc":"2026-12-22T20:24:18Z"}
+{"v":1,"ev":"h","id":"ELE.MC|PRE_UP|2026-12-22T13:00:00","h":1,"ret_pct":-0.136482,"ref_pct":0.0358607,"entrada":43.959999,"cierre":43.900002,"vela_h":"2026-12-22T17:00:00","evaluada_utc":"2026-12-22T20:42:42Z"}

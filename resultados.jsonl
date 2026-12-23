@@ -1068,3 +1068,12 @@
 {"v":1,"ev":"h","id":"KR|PRE_UP|2026-12-22T09:30:00","h":1,"ret_pct":0.382435,"ref_pct":0.0161595,"entrada":67.960098,"cierre":68.220001,"vela_h":"2026-12-22T13:30:00","evaluada_utc":"2026-12-22T22:42:25Z"}
 {"v":1,"ev":"h","id":"MMM|PRE_UP|2026-12-22T09:30:00","h":1,"ret_pct":-0.0189337,"ref_pct":-0.0175943,"entrada":184.875,"cierre":184.84,"vela_h":"2026-12-22T13:30:00","evaluada_utc":"2026-12-22T22:42:25Z"}
 {"v":1,"ev":"h","id":"MCK|PRE_UP|2026-12-22T09:30:00","h":1,"ret_pct":0.644583,"ref_pct":0.0581755,"entrada":1073.55,"cierre":1080.47,"vela_h":"2026-12-22T13:30:00","evaluada_utc":"2026-12-22T22:52:06Z"}
+{"v":1,"ev":"h","id":"BCHUSDT|PRE_DOWN|2026-12-20T20:00:00","h":12,"ret_pct":-1.25889,"ref_pct":1.55593,"entrada":182.7,"cierre":185.0,"vela_h":"2026-12-22T20:00:00","evaluada_utc":"2026-12-23T00:03:14Z"}
+{"v":1,"ev":"h","id":"BTCUSDT|CORTE_DOWN|2026-12-20T20:00:00","h":12,"ret_pct":-3.4253,"ref_pct":1.92135,"entrada":46442.96,"cierre":48033.77,"vela_h":"2026-12-22T20:00:00","evaluada_utc":"2026-12-23T00:03:14Z"}
+{"v":1,"ev":"h","id":"SUIUSDT|CORTE_DOWN|2026-12-21T20:00:00","h":6,"ret_pct":-3.2333,"ref_pct":0.80571,"entrada":0.5598,"cierre":0.5779,"vela_h":"2026-12-22T20:00:00","evaluada_utc":"2026-12-23T00:03:14Z"}
+{"v":1,"ev":"h","id":"BNBUSDT|CORTE_DOWN|2026-12-21T20:00:00","h":6,"ret_pct":-4.46206,"ref_pct":0.885316,"entrada":441.5,"cierre":461.2,"vela_h":"2026-12-22T20:00:00","evaluada_utc":"2026-12-23T00:03:14Z"}
+{"v":1,"ev":"h","id":"FETUSDT|REBOTE|2026-12-21T20:00:00","h":6,"ret_pct":3.79747,"ref_pct":-1.28707,"entrada":0.079,"cierre":0.082,"vela_h":"2026-12-22T20:00:00","evaluada_utc":"2026-12-23T00:03:14Z"}
+{"v":1,"ev":"h","id":"SOLUSDT|PRE_DOWN|2026-12-22T08:00:00","h":3,"ret_pct":-5.29894,"ref_pct":0.446923,"entrada":57.37,"cierre":60.41,"vela_h":"2026-12-22T20:00:00","evaluada_utc":"2026-12-23T00:03:14Z"}
+{"v":1,"ev":"h","id":"SNDKBUSDT|PRE_DOWN|2026-12-22T08:00:00","h":3,"ret_pct":0.276243,"ref_pct":0.874431,"entrada":86.88,"cierre":86.64,"vela_h":"2026-12-22T20:00:00","evaluada_utc":"2026-12-23T00:03:14Z"}
+{"v":1,"ev":"h","id":"ONDOUSDT|REBOTE|2026-12-22T08:00:00","h":3,"ret_pct":1.48387,"ref_pct":-0.867985,"entrada":0.155,"cierre":0.1573,"vela_h":"2026-12-22T20:00:00","evaluada_utc":"2026-12-23T00:03:14Z"}
+{"v":1,"ev":"h","id":"ZECUSDT|REBOTE|2026-12-22T08:00:00","h":3,"ret_pct":27.0674,"ref_pct":-0.590756,"entrada":615.5,"cierre":782.1,"vela_h":"2026-12-22T20:00:00","evaluada_utc":"2026-12-23T00:03:14Z"}

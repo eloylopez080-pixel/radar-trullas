@@ -1110,3 +1110,4 @@
 {"v":1,"ev":"h","id":"AAVEUSDT|PRE_DOWN|2026-12-22T16:00:00","h":3,"ret_pct":-0.809762,"ref_pct":0.291508,"entrada":90.15,"cierre":90.88,"vela_h":"2026-12-23T04:00:00","evaluada_utc":"2026-12-23T08:03:32Z"}
 {"v":1,"ev":"h","id":"TRUMPUSDT|REBOTE|2026-12-22T16:00:00","h":3,"ret_pct":4.84765,"ref_pct":-0.699848,"entrada":0.722,"cierre":0.757,"vela_h":"2026-12-23T04:00:00","evaluada_utc":"2026-12-23T08:03:32Z"}
 {"v":1,"ev":"h","id":"HG=F|PRE_DOWN|2026-12-22T00:00:00","h":6,"ret_pct":0.0640436,"ref_pct":0.420674,"entrada":5.4650002,"cierre":5.4615002,"vela_h":"2026-12-23T00:00:00","evaluada_utc":"2026-12-23T09:13:00Z"}
+{"v":1,"ev":"h","id":"AENA.MC|PRE_UP|2026-12-22T17:00:00","h":1,"ret_pct":0.0705167,"ref_pct":0.0454817,"entrada":28.360001,"cierre":28.379999,"vela_h":"2026-12-23T09:00:00","evaluada_utc":"2026-12-23T09:32:57Z"}

@@ -81,3 +81,5 @@
 {"clave":"enviada|filtro_diario","t":"2026-12-23T12:03:16Z","ts":1798027396.6971495,"dia":"2026-12-23","id":"filtro_diario"}
 {"clave":"llamada|criterios_compra|1","t":"2026-12-23T16:12:52Z","ts":1798042372.2900867,"dia":"2026-12-23","id":"criterios_compra"}
 {"clave":"rechazada|criterios_compra|1","t":"2026-12-23T16:12:54Z","ts":1798042374.11802,"dia":"2026-12-23","id":"criterios_compra","motivo":"campo 'como_lo_usa_radar' demasiado largo (619>420)"}
+{"clave":"llamada|criterios_compra|2","t":"2026-12-23T23:23:03Z","ts":1798068183.3073266,"dia":"2026-12-24","id":"criterios_compra"}
+{"clave":"rechazada|criterios_compra|2","t":"2026-12-23T23:23:04Z","ts":1798068184.707435,"dia":"2026-12-24","id":"criterios_compra","motivo":"campo 'como_lo_usa_radar' demasiado largo (621>420)"}

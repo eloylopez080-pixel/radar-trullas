@@ -1247,3 +1247,6 @@
 {"v":1,"ev":"h","id":"FETUSDT|REBOTE|2026-12-23T04:00:00","h":3,"ret_pct":-0.990099,"ref_pct":-0.579773,"entrada":0.0808,"cierre":0.08,"vela_h":"2026-12-23T16:00:00","evaluada_utc":"2026-12-23T20:03:26Z"}
 {"v":1,"ev":"h","id":"TRUMPUSDT|REBOTE|2026-12-23T04:00:00","h":3,"ret_pct":0.661376,"ref_pct":-0.636572,"entrada":0.756,"cierre":0.761,"vela_h":"2026-12-23T16:00:00","evaluada_utc":"2026-12-23T20:03:26Z"}
 {"v":1,"ev":"h","id":"XPLUSDT|REBOTE|2026-12-23T12:00:00","h":1,"ret_pct":1.41137,"ref_pct":-0.267041,"entrada":0.02409,"cierre":0.02443,"vela_h":"2026-12-23T16:00:00","evaluada_utc":"2026-12-23T20:03:26Z"}
+{"v":1,"ev":"h","id":"TEF.MC|VOLUMEN_INUSUAL|2026-12-23T13:00:00","h":1,"ret_pct":-0.292007,"ref_pct":0.0369401,"entrada":3.767,"cierre":3.756,"vela_h":"2026-12-23T17:00:00","evaluada_utc":"2026-12-23T20:33:00Z"}
+{"v":1,"ev":"h","id":"AENA.MC|PRE_UP|2026-12-23T13:00:00","h":1,"ret_pct":-0.210524,"ref_pct":0.0456488,"entrada":28.5,"cierre":28.440001,"vela_h":"2026-12-23T17:00:00","evaluada_utc":"2026-12-23T20:33:00Z"}
+{"v":1,"ev":"h","id":"CLNX.MC|VOLUMEN_INUSUAL|2026-12-23T13:00:00","h":1,"ret_pct":-0.185052,"ref_pct":0.0324606,"entrada":27.02,"cierre":26.969999,"vela_h":"2026-12-23T17:00:00","evaluada_utc":"2026-12-23T20:33:00Z"}

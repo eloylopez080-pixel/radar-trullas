@@ -72,3 +72,6 @@
 {"clave":"enviada|volumen_inusual","t":"2026-12-22T15:42:47Z","ts":1797954167.6005917,"dia":"2026-12-22","id":"volumen_inusual"}
 {"clave":"llamada|preaviso|2","t":"2026-12-22T23:12:45Z","ts":1797981165.569745,"dia":"2026-12-23","id":"preaviso"}
 {"clave":"rechazada|preaviso|2","t":"2026-12-22T23:12:50Z","ts":1797981170.8180816,"dia":"2026-12-23","id":"preaviso","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['200']"}
+{"clave":"llamada|preaviso|3","t":"2026-12-23T05:38:39Z","ts":1798004319.2125962,"dia":"2026-12-23","id":"preaviso"}
+{"clave":"rechazada|preaviso|3","t":"2026-12-23T05:38:41Z","ts":1798004321.0918114,"dia":"2026-12-23","id":"preaviso","motivo":"campo 'como_lo_usa_radar' demasiado largo (421>420)"}
+{"clave":"abandonada|preaviso","t":"2026-12-23T05:38:41Z","ts":1798004321.0937796,"dia":"2026-12-23","id":"preaviso","motivo":"demasiadas respuestas rechazadas"}

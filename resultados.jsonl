@@ -1145,3 +1145,4 @@
 {"v":1,"ev":"h","id":"FER.MC|VOLUMEN_INUSUAL|2026-12-22T09:00:00","h":3,"ret_pct":1.54332,"ref_pct":-0.0335916,"entrada":57.02,"cierre":57.900002,"vela_h":"2026-12-23T09:00:00","evaluada_utc":"2026-12-23T12:22:52Z"}
 {"v":1,"ev":"h","id":"AMS.MC|CORTE_UP|2026-12-22T17:00:00","h":1,"ret_pct":0.92681,"ref_pct":0.0170993,"entrada":62.580002,"cierre":63.16,"vela_h":"2026-12-23T09:00:00","evaluada_utc":"2026-12-23T12:22:52Z"}
 {"v":1,"ev":"h","id":"AMS.MC|COMPRA|2026-12-22T17:00:00","h":1,"ret_pct":0.92681,"ref_pct":0.0170993,"entrada":62.580002,"cierre":63.16,"vela_h":"2026-12-23T09:00:00","evaluada_utc":"2026-12-23T12:22:52Z"}
+{"v":1,"ev":"h","id":"HG=F|CORTE_DOWN|2026-12-22T04:00:00","h":6,"ret_pct":-0.562211,"ref_pct":0.424444,"entrada":5.4250002,"cierre":5.4555001,"vela_h":"2026-12-23T04:00:00","evaluada_utc":"2026-12-23T13:12:51Z"}

@@ -1231,3 +1231,6 @@
 {"v":1,"ev":"h","id":"MRSH|PRE_UP|2026-12-22T13:30:00","h":1,"ret_pct":0.443842,"ref_pct":0.0667304,"entrada":210.66,"cierre":211.595,"vela_h":"2026-12-23T09:30:00","evaluada_utc":"2026-12-23T18:34:24Z"}
 {"v":1,"ev":"h","id":"IBIT|REBOTE|2026-12-22T13:30:00","h":1,"ret_pct":0.473126,"ref_pct":0.00641969,"entrada":26.42,"cierre":26.545,"vela_h":"2026-12-23T09:30:00","evaluada_utc":"2026-12-23T18:34:24Z"}
 {"v":1,"ev":"h","id":"MA|VOLUMEN_INUSUAL|2026-12-22T13:30:00","h":1,"ret_pct":0.188713,"ref_pct":0.072854,"entrada":672.98999,"cierre":674.26001,"vela_h":"2026-12-23T09:30:00","evaluada_utc":"2026-12-23T18:34:24Z"}
+{"v":1,"ev":"h","id":"WELL|VOLUMEN_INUSUAL|2026-12-18T09:30:00","h":6,"ret_pct":2.4325,"ref_pct":0.319841,"entrada":255.91,"cierre":262.13501,"vela_h":"2026-12-23T09:30:00","evaluada_utc":"2026-12-23T18:42:52Z"}
+{"v":1,"ev":"h","id":"MCK|CORTE_UP|2026-12-22T13:30:00","h":1,"ret_pct":0.198609,"ref_pct":0.0457669,"entrada":1087.58,"cierre":1089.74,"vela_h":"2026-12-23T09:30:00","evaluada_utc":"2026-12-23T18:42:52Z"}
+{"v":1,"ev":"h","id":"MCK|COMPRA|2026-12-22T13:30:00","h":1,"ret_pct":0.198609,"ref_pct":0.0457669,"entrada":1087.58,"cierre":1089.74,"vela_h":"2026-12-23T09:30:00","evaluada_utc":"2026-12-23T18:42:52Z"}

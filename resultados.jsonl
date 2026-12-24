@@ -1446,3 +1446,4 @@
 {"v":1,"ev":"h","id":"PUMPUSDT|VOLUMEN_INUSUAL|2026-12-24T08:00:00","h":1,"ret_pct":2.30924,"ref_pct":-0.0913225,"entrada":0.002988,"cierre":0.003057,"vela_h":"2026-12-24T12:00:00","evaluada_utc":"2026-12-24T16:12:37Z"}
 {"v":1,"ev":"h","id":"AENA.MC|CORTE_UP|2026-12-24T09:00:00","h":1,"ret_pct":0.140551,"ref_pct":0.0430917,"entrada":28.459999,"cierre":28.5,"vela_h":"2026-12-24T13:00:00","evaluada_utc":"2026-12-24T16:22:46Z"}
 {"v":1,"ev":"h","id":"AENA.MC|COMPRA|2026-12-24T09:00:00","h":1,"ret_pct":0.140551,"ref_pct":0.0430917,"entrada":28.459999,"cierre":28.5,"vela_h":"2026-12-24T13:00:00","evaluada_utc":"2026-12-24T16:22:46Z"}
+{"v":1,"ev":"h","id":"HG=F|PRE_DOWN|2026-12-22T00:00:00","h":12,"ret_pct":-0.960655,"ref_pct":0.818667,"entrada":5.4650002,"cierre":5.5174999,"vela_h":"2026-12-24T08:00:00","evaluada_utc":"2026-12-24T17:22:24Z"}

@@ -1443,3 +1443,4 @@
 {"v":1,"ev":"h","id":"SOXLBUSDT|PRE_UP|2026-12-24T00:00:00","h":3,"ret_pct":2.13577,"ref_pct":-0.212015,"entrada":39.33,"cierre":40.17,"vela_h":"2026-12-24T12:00:00","evaluada_utc":"2026-12-24T16:02:48Z"}
 {"v":1,"ev":"h","id":"UUSDT|PRE_UP|2026-12-24T00:00:00","h":3,"ret_pct":-0.00899263,"ref_pct":0.000578098,"entrada":1.00082,"cierre":1.00073,"vela_h":"2026-12-24T12:00:00","evaluada_utc":"2026-12-24T16:02:48Z"}
 {"v":1,"ev":"h","id":"NEARUSDT|REBOTE|2026-12-24T08:00:00","h":1,"ret_pct":-0.572435,"ref_pct":-0.155678,"entrada":2.271,"cierre":2.258,"vela_h":"2026-12-24T12:00:00","evaluada_utc":"2026-12-24T16:02:48Z"}
+{"v":1,"ev":"h","id":"PUMPUSDT|VOLUMEN_INUSUAL|2026-12-24T08:00:00","h":1,"ret_pct":2.30924,"ref_pct":-0.0913225,"entrada":0.002988,"cierre":0.003057,"vela_h":"2026-12-24T12:00:00","evaluada_utc":"2026-12-24T16:12:37Z"}

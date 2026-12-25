@@ -90,3 +90,6 @@
 {"clave":"rechazada|rebote|1","t":"2026-12-24T12:42:48Z","ts":1798116168.8450654,"dia":"2026-12-24","id":"rebote","motivo":"campo 'como_lo_usa_radar' demasiado largo (530>420)"}
 {"clave":"llamada|rebote|2","t":"2026-12-24T19:22:43Z","ts":1798140163.2243567,"dia":"2026-12-24","id":"rebote"}
 {"clave":"rechazada|rebote|2","t":"2026-12-24T19:22:44Z","ts":1798140164.811856,"dia":"2026-12-24","id":"rebote","motivo":"campo 'como_lo_usa_radar' demasiado largo (568>420)"}
+{"clave":"llamada|rebote|3","t":"2026-12-25T01:52:47Z","ts":1798163567.7541096,"dia":"2026-12-25","id":"rebote"}
+{"clave":"rechazada|rebote|3","t":"2026-12-25T01:52:49Z","ts":1798163569.6107452,"dia":"2026-12-25","id":"rebote","motivo":"campo 'como_lo_usa_radar' demasiado largo (474>420)"}
+{"clave":"abandonada|rebote","t":"2026-12-25T01:52:49Z","ts":1798163569.6126683,"dia":"2026-12-25","id":"rebote","motivo":"demasiadas respuestas rechazadas"}

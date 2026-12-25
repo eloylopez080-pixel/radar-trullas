@@ -93,3 +93,5 @@
 {"clave":"llamada|rebote|3","t":"2026-12-25T01:52:47Z","ts":1798163567.7541096,"dia":"2026-12-25","id":"rebote"}
 {"clave":"rechazada|rebote|3","t":"2026-12-25T01:52:49Z","ts":1798163569.6107452,"dia":"2026-12-25","id":"rebote","motivo":"campo 'como_lo_usa_radar' demasiado largo (474>420)"}
 {"clave":"abandonada|rebote","t":"2026-12-25T01:52:49Z","ts":1798163569.6126683,"dia":"2026-12-25","id":"rebote","motivo":"demasiadas respuestas rechazadas"}
+{"clave":"llamada|estocastico|1","t":"2026-12-25T08:22:53Z","ts":1798186973.971223,"dia":"2026-12-25","id":"estocastico"}
+{"clave":"rechazada|estocastico|1","t":"2026-12-25T08:22:59Z","ts":1798186979.431316,"dia":"2026-12-25","id":"estocastico","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['200']"}

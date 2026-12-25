@@ -97,3 +97,6 @@
 {"clave":"rechazada|estocastico|1","t":"2026-12-25T08:22:59Z","ts":1798186979.431316,"dia":"2026-12-25","id":"estocastico","motivo":"números en 'en_esta_alerta' que no están en la alerta real: ['200']"}
 {"clave":"llamada|estocastico|2","t":"2026-12-25T14:56:01Z","ts":1798210561.667728,"dia":"2026-12-25","id":"estocastico"}
 {"clave":"rechazada|estocastico|2","t":"2026-12-25T14:56:03Z","ts":1798210563.4639258,"dia":"2026-12-25","id":"estocastico","motivo":"demasiado largo en total (1523>1500)"}
+{"clave":"llamada|estocastico|3","t":"2026-12-25T21:30:45Z","ts":1798234245.067454,"dia":"2026-12-25","id":"estocastico"}
+{"clave":"rechazada|estocastico|3","t":"2026-12-25T21:30:49Z","ts":1798234249.8505092,"dia":"2026-12-25","id":"estocastico","motivo":"demasiado largo en total (1526>1500)"}
+{"clave":"abandonada|estocastico","t":"2026-12-25T21:30:49Z","ts":1798234249.8531096,"dia":"2026-12-25","id":"estocastico","motivo":"demasiadas respuestas rechazadas"}

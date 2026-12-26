@@ -1645,3 +1645,12 @@
 {"v":1,"ev":"h","id":"ONDOUSDT|REBOTE|2026-12-24T12:00:00","h":12,"ret_pct":-7.35206,"ref_pct":-3.31457,"entrada":0.1673,"cierre":0.155,"vela_h":"2026-12-26T12:00:00","evaluada_utc":"2026-12-26T16:02:49Z"}
 {"v":1,"ev":"h","id":"CATIUSDT|VOLUMEN_INUSUAL|2026-12-26T00:00:00","h":3,"ret_pct":-14.1782,"ref_pct":0.541017,"entrada":0.05579,"cierre":0.04788,"vela_h":"2026-12-26T12:00:00","evaluada_utc":"2026-12-26T16:02:49Z"}
 {"v":1,"ev":"h","id":"TRUMPUSDT|CORTE_DOWN|2026-12-26T08:00:00","h":1,"ret_pct":0.529101,"ref_pct":0.108995,"entrada":0.756,"cierre":0.752,"vela_h":"2026-12-26T12:00:00","evaluada_utc":"2026-12-26T16:12:11Z"}
+{"v":1,"ev":"h","id":"ZECUSDT|REBOTE|2026-12-22T16:00:00","h":24,"ret_pct":22.8758,"ref_pct":-4.80312,"entrada":657.9,"cierre":808.4,"vela_h":"2026-12-26T16:00:00","evaluada_utc":"2026-12-26T20:03:09Z"}
+{"v":1,"ev":"final","id":"ZECUSDT|REBOTE|2026-12-22T16:00:00","mfe_pct":28.439,"mae_pct":-0.440796,"primero":"objetivo","velas_hasta":1,"ambigua":false,"entrada":657.9,"evaluada_utc":"2026-12-26T20:03:09Z"}
+{"v":1,"ev":"h","id":"ONDOUSDT|REBOTE|2026-12-22T16:00:00","h":24,"ret_pct":0.71708,"ref_pct":-5.75092,"entrada":0.1534,"cierre":0.1545,"vela_h":"2026-12-26T16:00:00","evaluada_utc":"2026-12-26T20:03:09Z"}
+{"v":1,"ev":"final","id":"ONDOUSDT|REBOTE|2026-12-22T16:00:00","mfe_pct":10.691,"mae_pct":-1.30378,"primero":"ninguno","velas_hasta":null,"ambigua":false,"entrada":0.1534,"evaluada_utc":"2026-12-26T20:03:09Z"}
+{"v":1,"ev":"h","id":"AAVEUSDT|PRE_DOWN|2026-12-22T16:00:00","h":24,"ret_pct":-5.02496,"ref_pct":2.35036,"entrada":90.15,"cierre":94.68,"vela_h":"2026-12-26T16:00:00","evaluada_utc":"2026-12-26T20:03:09Z"}
+{"v":1,"ev":"final","id":"AAVEUSDT|PRE_DOWN|2026-12-22T16:00:00","mfe_pct":1.71936,"mae_pct":-10.5491,"primero":"stop","velas_hasta":1,"ambigua":false,"entrada":90.15,"evaluada_utc":"2026-12-26T20:03:09Z"}
+{"v":1,"ev":"h","id":"TRUMPUSDT|REBOTE|2026-12-22T16:00:00","h":24,"ret_pct":3.87812,"ref_pct":-4.85986,"entrada":0.722,"cierre":0.75,"vela_h":"2026-12-26T16:00:00","evaluada_utc":"2026-12-26T20:03:09Z"}
+{"v":1,"ev":"final","id":"TRUMPUSDT|REBOTE|2026-12-22T16:00:00","mfe_pct":10.8033,"mae_pct":0.0,"primero":"objetivo","velas_hasta":11,"ambigua":false,"entrada":0.722,"evaluada_utc":"2026-12-26T20:03:09Z"}
+{"v":1,"ev":"h","id":"TRUMPUSDT|PRE_DOWN|2026-12-26T04:00:00","h":3,"ret_pct":0.530504,"ref_pct":0.367873,"entrada":0.754,"cierre":0.75,"vela_h":"2026-12-26T16:00:00","evaluada_utc":"2026-12-26T20:03:09Z"}

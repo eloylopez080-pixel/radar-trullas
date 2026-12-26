@@ -1592,3 +1592,14 @@
 {"v":1,"ev":"h","id":"XPLUSDT|REBOTE|2026-12-23T16:00:00","h":12,"ret_pct":4.25706,"ref_pct":-3.38173,"entrada":0.02443,"cierre":0.02547,"vela_h":"2026-12-25T16:00:00","evaluada_utc":"2026-12-25T20:03:05Z"}
 {"v":1,"ev":"h","id":"TRUMPUSDT|REBOTE|2026-12-23T16:00:00","h":12,"ret_pct":0.524934,"ref_pct":-2.36085,"entrada":0.762,"cierre":0.766,"vela_h":"2026-12-25T16:00:00","evaluada_utc":"2026-12-25T20:03:05Z"}
 {"v":1,"ev":"h","id":"HYPEUSDT|VOLUMEN_INUSUAL|2026-12-23T16:00:00","h":12,"ret_pct":0.860435,"ref_pct":-0.854257,"entrada":68.57,"cierre":69.16,"vela_h":"2026-12-25T16:00:00","evaluada_utc":"2026-12-25T20:03:05Z"}
+{"v":1,"ev":"h","id":"SUIUSDT|CORTE_DOWN|2026-12-21T20:00:00","h":24,"ret_pct":-5.07324,"ref_pct":3.37345,"entrada":0.5598,"cierre":0.5882,"vela_h":"2026-12-25T20:00:00","evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"final","id":"SUIUSDT|CORTE_DOWN|2026-12-21T20:00:00","mfe_pct":2.73312,"mae_pct":-8.1279,"primero":"stop","velas_hasta":6,"ambigua":false,"entrada":0.5598,"evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"h","id":"BNBUSDT|CORTE_DOWN|2026-12-21T20:00:00","h":24,"ret_pct":-5.97961,"ref_pct":3.63515,"entrada":441.5,"cierre":467.9,"vela_h":"2026-12-25T20:00:00","evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"final","id":"BNBUSDT|CORTE_DOWN|2026-12-21T20:00:00","mfe_pct":1.20045,"mae_pct":-7.81427,"primero":"stop","velas_hasta":6,"ambigua":false,"entrada":441.5,"evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"h","id":"FETUSDT|REBOTE|2026-12-21T20:00:00","h":24,"ret_pct":3.16456,"ref_pct":-4.68442,"entrada":0.079,"cierre":0.0815,"vela_h":"2026-12-25T20:00:00","evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"final","id":"FETUSDT|REBOTE|2026-12-21T20:00:00","mfe_pct":6.58228,"mae_pct":-2.78481,"primero":"ninguno","velas_hasta":null,"ambigua":false,"entrada":0.079,"evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"h","id":"NEARUSDT|REBOTE|2026-12-23T20:00:00","h":12,"ret_pct":1.89616,"ref_pct":-2.24118,"entrada":2.215,"cierre":2.257,"vela_h":"2026-12-25T20:00:00","evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"h","id":"XPLUSDT|REBOTE|2026-12-23T20:00:00","h":12,"ret_pct":2.11492,"ref_pct":-3.3242,"entrada":0.02506,"cierre":0.02559,"vela_h":"2026-12-25T20:00:00","evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"h","id":"TRUMPUSDT|REBOTE|2026-12-23T20:00:00","h":12,"ret_pct":0.652742,"ref_pct":-2.24829,"entrada":0.766,"cierre":0.771,"vela_h":"2026-12-25T20:00:00","evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"h","id":"XRPUSDT|PRE_DOWN|2026-12-23T20:00:00","h":12,"ret_pct":-5.66305,"ref_pct":2.02019,"entrada":0.7752,"cierre":0.8191,"vela_h":"2026-12-25T20:00:00","evaluada_utc":"2026-12-26T00:03:26Z"}
+{"v":1,"ev":"h","id":"DIAUSDT|VOLUMEN_INUSUAL|2026-12-24T20:00:00","h":6,"ret_pct":-9.57983,"ref_pct":1.55076,"entrada":0.1785,"cierre":0.1614,"vela_h":"2026-12-25T20:00:00","evaluada_utc":"2026-12-26T00:03:26Z"}

@@ -1644,3 +1644,4 @@
 {"v":1,"ev":"final","id":"ZKUSDT|PRE_DOWN|2026-12-22T12:00:00","mfe_pct":2.73973,"mae_pct":-10.4452,"primero":"stop","velas_hasta":2,"ambigua":false,"entrada":0.00584,"evaluada_utc":"2026-12-26T16:02:49Z"}
 {"v":1,"ev":"h","id":"ONDOUSDT|REBOTE|2026-12-24T12:00:00","h":12,"ret_pct":-7.35206,"ref_pct":-3.31457,"entrada":0.1673,"cierre":0.155,"vela_h":"2026-12-26T12:00:00","evaluada_utc":"2026-12-26T16:02:49Z"}
 {"v":1,"ev":"h","id":"CATIUSDT|VOLUMEN_INUSUAL|2026-12-26T00:00:00","h":3,"ret_pct":-14.1782,"ref_pct":0.541017,"entrada":0.05579,"cierre":0.04788,"vela_h":"2026-12-26T12:00:00","evaluada_utc":"2026-12-26T16:02:49Z"}
+{"v":1,"ev":"h","id":"TRUMPUSDT|CORTE_DOWN|2026-12-26T08:00:00","h":1,"ret_pct":0.529101,"ref_pct":0.108995,"entrada":0.756,"cierre":0.752,"vela_h":"2026-12-26T12:00:00","evaluada_utc":"2026-12-26T16:12:11Z"}

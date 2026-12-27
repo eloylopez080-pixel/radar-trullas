@@ -1671,3 +1671,4 @@
 {"v":1,"ev":"h","id":"TRUMPUSDT|CORTE_DOWN|2026-12-26T08:00:00","h":3,"ret_pct":0.529101,"ref_pct":0.381812,"entrada":0.756,"cierre":0.752,"vela_h":"2026-12-26T20:00:00","evaluada_utc":"2026-12-27T00:02:34Z"}
 {"v":1,"ev":"h","id":"DIAUSDT|VOLUMEN_INUSUAL|2026-12-24T00:00:00","h":12,"ret_pct":-32.3503,"ref_pct":1.16567,"entrada":0.2238,"cierre":0.1514,"vela_h":"2026-12-26T00:00:00","evaluada_utc":"2026-12-27T00:12:18Z"}
 {"v":1,"ev":"h","id":"DIAUSDT|VOLUMEN_INUSUAL|2026-12-24T20:00:00","h":12,"ret_pct":-17.423,"ref_pct":2.66052,"entrada":0.1785,"cierre":0.1474,"vela_h":"2026-12-26T20:00:00","evaluada_utc":"2026-12-27T00:12:18Z"}
+{"v":1,"ev":"h","id":"CATIUSDT|VOLUMEN_INUSUAL|2026-12-26T00:00:00","h":6,"ret_pct":-21.6347,"ref_pct":0.952602,"entrada":0.05579,"cierre":0.04372,"vela_h":"2026-12-27T00:00:00","evaluada_utc":"2026-12-27T04:02:50Z"}

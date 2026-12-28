@@ -1757,3 +1757,10 @@
 {"v":1,"ev":"h","id":"ONDOUSDT|REBOTE|2026-12-24T12:00:00","h":24,"ret_pct":-13.3891,"ref_pct":-6.59696,"entrada":0.1673,"cierre":0.1449,"vela_h":"2026-12-28T12:00:00","evaluada_utc":"2026-12-28T16:02:51Z"}
 {"v":1,"ev":"final","id":"ONDOUSDT|REBOTE|2026-12-24T12:00:00","mfe_pct":0.83682,"mae_pct":-14.2259,"primero":"stop","velas_hasta":7,"ambigua":false,"entrada":0.1673,"evaluada_utc":"2026-12-28T16:02:51Z"}
 {"v":1,"ev":"h","id":"HOMEUSDT|VOLUMEN_INUSUAL|2026-12-28T08:00:00","h":1,"ret_pct":6.63265,"ref_pct":0.430744,"entrada":0.01176,"cierre":0.01254,"vela_h":"2026-12-28T12:00:00","evaluada_utc":"2026-12-28T16:09:27Z"}
+{"v":1,"ev":"h","id":"IDR.MC|VOLUMEN_INUSUAL|2026-12-21T09:00:00","h":12,"ret_pct":2.65942,"ref_pct":0.598652,"entrada":69.940002,"cierre":71.800003,"vela_h":"2026-12-28T13:00:00","evaluada_utc":"2026-12-28T16:22:17Z"}
+{"v":1,"ev":"h","id":"AENA.MC|PRE_UP|2026-12-23T09:00:00","h":6,"ret_pct":-0.281096,"ref_pct":0.138526,"entrada":28.459999,"cierre":28.379999,"vela_h":"2026-12-28T13:00:00","evaluada_utc":"2026-12-28T16:22:17Z"}
+{"v":1,"ev":"h","id":"ELE.MC|CORTE_UP|2026-12-23T09:00:00","h":6,"ret_pct":0.630912,"ref_pct":0.120566,"entrada":44.380001,"cierre":44.66,"vela_h":"2026-12-28T13:00:00","evaluada_utc":"2026-12-28T16:22:17Z"}
+{"v":1,"ev":"h","id":"ELE.MC|COMPRA|2026-12-23T09:00:00","h":6,"ret_pct":0.630912,"ref_pct":0.120566,"entrada":44.380001,"cierre":44.66,"vela_h":"2026-12-28T13:00:00","evaluada_utc":"2026-12-28T16:22:17Z"}
+{"v":1,"ev":"h","id":"TEF.MC|VOLUMEN_INUSUAL|2026-12-23T09:00:00","h":6,"ret_pct":-0.533191,"ref_pct":0.0581009,"entrada":3.7509999,"cierre":3.7309999,"vela_h":"2026-12-28T13:00:00","evaluada_utc":"2026-12-28T16:22:17Z"}
+{"v":1,"ev":"h","id":"AENA.MC|CORTE_UP|2026-12-24T09:00:00","h":3,"ret_pct":-0.281096,"ref_pct":0.0909921,"entrada":28.459999,"cierre":28.379999,"vela_h":"2026-12-28T13:00:00","evaluada_utc":"2026-12-28T16:22:17Z"}
+{"v":1,"ev":"h","id":"AENA.MC|COMPRA|2026-12-24T09:00:00","h":3,"ret_pct":-0.281096,"ref_pct":0.0909921,"entrada":28.459999,"cierre":28.379999,"vela_h":"2026-12-28T13:00:00","evaluada_utc":"2026-12-28T16:22:17Z"}

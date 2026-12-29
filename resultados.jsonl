@@ -1885,3 +1885,4 @@
 {"v":1,"ev":"h","id":"PUMPUSDT|VOLUMEN_INUSUAL|2026-12-28T20:00:00","h":1,"ret_pct":0.0857878,"ref_pct":0.0161507,"entrada":0.003497,"cierre":0.0035,"vela_h":"2026-12-29T00:00:00","evaluada_utc":"2026-12-29T04:02:58Z"}
 {"v":1,"ev":"h","id":"ZROUSDT|REBOTE|2026-12-28T20:00:00","h":1,"ret_pct":0.891266,"ref_pct":-0.290101,"entrada":0.561,"cierre":0.566,"vela_h":"2026-12-29T00:00:00","evaluada_utc":"2026-12-29T04:02:58Z"}
 {"v":1,"ev":"h","id":"HG=F|PRE_DOWN|2026-12-28T16:00:00","h":1,"ret_pct":0.0546359,"ref_pct":0.0789843,"entrada":5.4905,"cierre":5.4875002,"vela_h":"2026-12-28T20:00:00","evaluada_utc":"2026-12-29T05:32:46Z"}
+{"v":1,"ev":"h","id":"KORUBUSDT|REBOTE|2026-12-28T20:00:00","h":1,"ret_pct":-2.5,"ref_pct":0.0473422,"entrada":6.4,"cierre":6.24,"vela_h":"2026-12-29T00:00:00","evaluada_utc":"2026-12-29T06:32:53Z"}

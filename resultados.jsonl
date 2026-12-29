@@ -1893,3 +1893,7 @@
 {"v":1,"ev":"h","id":"SPCXBUSDT|PRE_UP|2026-12-29T00:00:00","h":1,"ret_pct":-0.0642467,"ref_pct":0.0574553,"entrada":155.65,"cierre":155.55,"vela_h":"2026-12-29T04:00:00","evaluada_utc":"2026-12-29T08:13:07Z"}
 {"v":1,"ev":"h","id":"CL=F|PRE_DOWN|2026-12-28T12:00:00","h":3,"ret_pct":-0.810476,"ref_pct":0.162942,"entrada":80.199997,"cierre":80.849998,"vela_h":"2026-12-29T00:00:00","evaluada_utc":"2026-12-29T09:12:35Z"}
 {"v":1,"ev":"h","id":"CL=F|PRE_DOWN|2026-12-28T20:00:00","h":1,"ret_pct":0.049451,"ref_pct":0.0469499,"entrada":80.889999,"cierre":80.849998,"vela_h":"2026-12-29T00:00:00","evaluada_utc":"2026-12-29T09:32:45Z"}
+{"v":1,"ev":"h","id":"HOMEUSDT|VOLUMEN_INUSUAL|2026-12-28T08:00:00","h":6,"ret_pct":18.9626,"ref_pct":2.38598,"entrada":0.01176,"cierre":0.01399,"vela_h":"2026-12-29T08:00:00","evaluada_utc":"2026-12-29T12:03:15Z"}
+{"v":1,"ev":"h","id":"PUMPUSDT|VOLUMEN_INUSUAL|2026-12-28T20:00:00","h":3,"ret_pct":-0.14298,"ref_pct":-0.000698248,"entrada":0.003497,"cierre":0.003492,"vela_h":"2026-12-29T08:00:00","evaluada_utc":"2026-12-29T12:03:15Z"}
+{"v":1,"ev":"h","id":"ZROUSDT|REBOTE|2026-12-28T20:00:00","h":3,"ret_pct":-8.02139,"ref_pct":-0.910242,"entrada":0.561,"cierre":0.516,"vela_h":"2026-12-29T08:00:00","evaluada_utc":"2026-12-29T12:03:15Z"}
+{"v":1,"ev":"h","id":"KORUBUSDT|REBOTE|2026-12-28T20:00:00","h":3,"ret_pct":-2.1875,"ref_pct":0.12036,"entrada":6.4,"cierre":6.26,"vela_h":"2026-12-29T08:00:00","evaluada_utc":"2026-12-29T12:03:15Z"}

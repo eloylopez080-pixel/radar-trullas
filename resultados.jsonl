@@ -1921,3 +1921,4 @@
 {"v":1,"ev":"h","id":"ALGOUSDT|PRE_UP|2026-12-29T00:00:00","h":3,"ret_pct":-2.52025,"ref_pct":0.286563,"entrada":0.1111,"cierre":0.1083,"vela_h":"2026-12-29T12:00:00","evaluada_utc":"2026-12-29T16:00:12Z"}
 {"v":1,"ev":"h","id":"AAVEUSDT|PRE_UP|2026-12-29T00:00:00","h":3,"ret_pct":-3.54639,"ref_pct":-0.23278,"entrada":98.41,"cierre":94.92,"vela_h":"2026-12-29T12:00:00","evaluada_utc":"2026-12-29T16:00:12Z"}
 {"v":1,"ev":"h","id":"SPCXBUSDT|PRE_UP|2026-12-29T00:00:00","h":3,"ret_pct":1.22069,"ref_pct":0.157998,"entrada":155.65,"cierre":157.55,"vela_h":"2026-12-29T12:00:00","evaluada_utc":"2026-12-29T16:00:12Z"}
+{"v":1,"ev":"h","id":"MEMEUSDT|VOLUMEN_INUSUAL|2026-12-29T08:00:00","h":1,"ret_pct":-2.12264,"ref_pct":0.394097,"entrada":0.000424,"cierre":0.000415,"vela_h":"2026-12-29T12:00:00","evaluada_utc":"2026-12-29T16:12:28Z"}

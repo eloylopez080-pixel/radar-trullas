@@ -2092,3 +2092,10 @@
 {"v":1,"ev":"h","id":"HG=F|PRE_DOWN|2026-12-29T12:00:00","h":1,"ret_pct":0.0367857,"ref_pct":0.0814989,"entrada":5.4365001,"cierre":5.4345002,"vela_h":"2026-12-29T16:00:00","evaluada_utc":"2026-12-30T01:22:33Z"}
 {"v":1,"ev":"h","id":"NG=F|REBOTE|2026-12-29T12:00:00","h":1,"ret_pct":0.32293,"ref_pct":0.0576458,"entrada":2.7869999,"cierre":2.796,"vela_h":"2026-12-29T16:00:00","evaluada_utc":"2026-12-30T01:22:33Z"}
 {"v":1,"ev":"h","id":"CL=F|PRE_DOWN|2026-12-29T12:00:00","h":1,"ret_pct":0.0380889,"ref_pct":0.0518566,"entrada":78.760002,"cierre":78.730003,"vela_h":"2026-12-29T16:00:00","evaluada_utc":"2026-12-30T01:22:33Z"}
+{"v":1,"ev":"h","id":"CATIUSDT|VOLUMEN_INUSUAL|2026-12-26T00:00:00","h":24,"ret_pct":-23.2658,"ref_pct":1.52382,"entrada":0.05579,"cierre":0.04281,"vela_h":"2026-12-30T00:00:00","evaluada_utc":"2026-12-30T04:03:28Z"}
+{"v":1,"ev":"final","id":"CATIUSDT|VOLUMEN_INUSUAL|2026-12-26T00:00:00","mfe_pct":0.430185,"mae_pct":-29.0016,"primero":"stop","velas_hasta":2,"ambigua":false,"entrada":0.05579,"evaluada_utc":"2026-12-30T04:03:28Z"}
+{"v":1,"ev":"h","id":"ZROUSDT|REBOTE|2026-12-29T00:00:00","h":6,"ret_pct":-8.99471,"ref_pct":-1.77798,"entrada":0.567,"cierre":0.516,"vela_h":"2026-12-30T00:00:00","evaluada_utc":"2026-12-30T04:03:28Z"}
+{"v":1,"ev":"h","id":"ALGOUSDT|PRE_UP|2026-12-29T00:00:00","h":6,"ret_pct":2.52025,"ref_pct":0.498682,"entrada":0.1111,"cierre":0.1139,"vela_h":"2026-12-30T00:00:00","evaluada_utc":"2026-12-30T04:03:28Z"}
+{"v":1,"ev":"h","id":"AAVEUSDT|PRE_UP|2026-12-29T00:00:00","h":6,"ret_pct":-8.81008,"ref_pct":-0.555522,"entrada":98.41,"cierre":89.74,"vela_h":"2026-12-30T00:00:00","evaluada_utc":"2026-12-30T04:03:28Z"}
+{"v":1,"ev":"h","id":"SPCXBUSDT|PRE_UP|2026-12-29T00:00:00","h":6,"ret_pct":-0.546097,"ref_pct":0.269001,"entrada":155.65,"cierre":154.8,"vela_h":"2026-12-30T00:00:00","evaluada_utc":"2026-12-30T04:03:28Z"}
+{"v":1,"ev":"h","id":"BANKUSDT|VOLUMEN_INUSUAL|2026-12-29T12:00:00","h":3,"ret_pct":-9.80392,"ref_pct":0.13304,"entrada":0.0204,"cierre":0.0184,"vela_h":"2026-12-30T00:00:00","evaluada_utc":"2026-12-30T04:03:28Z"}

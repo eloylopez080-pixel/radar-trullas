@@ -2145,3 +2145,5 @@
 {"v":1,"ev":"h","id":"BANANAUSDT|VOLUMEN_INUSUAL|2026-12-30T00:00:00","h":3,"ret_pct":20.9135,"ref_pct":0.314027,"entrada":3.897,"cierre":4.712,"vela_h":"2026-12-30T12:00:00","evaluada_utc":"2026-12-30T16:02:50Z"}
 {"v":1,"ev":"h","id":"HOMEUSDT|VOLUMEN_INUSUAL|2026-12-30T00:00:00","h":3,"ret_pct":-12.2807,"ref_pct":1.72584,"entrada":0.01653,"cierre":0.0145,"vela_h":"2026-12-30T12:00:00","evaluada_utc":"2026-12-30T16:02:50Z"}
 {"v":1,"ev":"h","id":"TRUMPUSDT|PRE_DOWN|2026-12-30T00:00:00","h":3,"ret_pct":-2.65252,"ref_pct":0.300105,"entrada":0.754,"cierre":0.774,"vela_h":"2026-12-30T12:00:00","evaluada_utc":"2026-12-30T16:02:50Z"}
+{"v":1,"ev":"h","id":"ZROUSDT|REBOTE|2026-12-30T08:00:00","h":1,"ret_pct":3.32103,"ref_pct":-0.281104,"entrada":0.542,"cierre":0.56,"vela_h":"2026-12-30T12:00:00","evaluada_utc":"2026-12-30T16:12:36Z"}
+{"v":1,"ev":"h","id":"HYPEUSDT|VOLUMEN_INUSUAL|2026-12-30T08:00:00","h":1,"ret_pct":0.322978,"ref_pct":-0.0240955,"entrada":65.02,"cierre":65.23,"vela_h":"2026-12-30T12:00:00","evaluada_utc":"2026-12-30T16:12:36Z"}

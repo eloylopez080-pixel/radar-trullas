@@ -2330,3 +2330,10 @@
 {"v":1,"ev":"h","id":"HG=F|PRE_DOWN|2026-12-30T00:00:00","h":6,"ret_pct":-10.7295,"ref_pct":0.387855,"entrada":5.5035,"cierre":6.0939999,"vela_h":"2026-12-31T00:00:00","evaluada_utc":"2026-12-31T09:22:43Z"}
 {"v":1,"ev":"h","id":"NG=F|REBOTE|2026-12-30T12:00:00","h":3,"ret_pct":-1.55459,"ref_pct":0.0416713,"entrada":2.766,"cierre":2.723,"vela_h":"2026-12-31T00:00:00","evaluada_utc":"2026-12-31T09:22:43Z"}
 {"v":1,"ev":"h","id":"NG=F|REBOTE|2026-12-30T20:00:00","h":1,"ret_pct":-1.66125,"ref_pct":0.069527,"entrada":2.7690001,"cierre":2.723,"vela_h":"2026-12-31T00:00:00","evaluada_utc":"2026-12-31T09:32:58Z"}
+{"v":1,"ev":"h","id":"MEMEUSDT|VOLUMEN_INUSUAL|2026-12-29T08:00:00","h":12,"ret_pct":-7.31132,"ref_pct":1.47112,"entrada":0.000424,"cierre":0.000393,"vela_h":"2026-12-31T08:00:00","evaluada_utc":"2026-12-31T12:03:17Z"}
+{"v":1,"ev":"h","id":"ZROUSDT|REBOTE|2026-12-30T08:00:00","h":6,"ret_pct":10.8856,"ref_pct":-1.88352,"entrada":0.542,"cierre":0.601,"vela_h":"2026-12-31T08:00:00","evaluada_utc":"2026-12-31T12:03:17Z"}
+{"v":1,"ev":"h","id":"HYPEUSDT|VOLUMEN_INUSUAL|2026-12-30T08:00:00","h":6,"ret_pct":9.73547,"ref_pct":-0.124763,"entrada":65.02,"cierre":71.35,"vela_h":"2026-12-31T08:00:00","evaluada_utc":"2026-12-31T12:03:17Z"}
+{"v":1,"ev":"h","id":"ZROUSDT|REBOTE|2026-12-30T20:00:00","h":3,"ret_pct":5.6239,"ref_pct":-0.88214,"entrada":0.569,"cierre":0.601,"vela_h":"2026-12-31T08:00:00","evaluada_utc":"2026-12-31T12:03:17Z"}
+{"v":1,"ev":"h","id":"WLDUSDT|PRE_UP|2026-12-30T20:00:00","h":3,"ret_pct":-1.38782,"ref_pct":-0.130611,"entrada":0.2594,"cierre":0.2558,"vela_h":"2026-12-31T08:00:00","evaluada_utc":"2026-12-31T12:03:17Z"}
+{"v":1,"ev":"h","id":"COWUSDT|VOLUMEN_INUSUAL|2026-12-30T20:00:00","h":3,"ret_pct":6.15627,"ref_pct":0.237781,"entrada":0.1267,"cierre":0.1345,"vela_h":"2026-12-31T08:00:00","evaluada_utc":"2026-12-31T12:03:17Z"}
+{"v":1,"ev":"h","id":"GRAMUSDT|REBOTE|2026-12-30T20:00:00","h":3,"ret_pct":1.30058,"ref_pct":-0.426814,"entrada":0.692,"cierre":0.701,"vela_h":"2026-12-31T08:00:00","evaluada_utc":"2026-12-31T12:03:17Z"}

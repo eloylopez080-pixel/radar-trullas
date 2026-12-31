@@ -2347,3 +2347,11 @@
 {"v":1,"ev":"h","id":"NG=F|REBOTE|2026-12-29T04:00:00","h":12,"ret_pct":-2.09236,"ref_pct":0.0113014,"entrada":2.7720001,"cierre":2.714,"vela_h":"2026-12-31T04:00:00","evaluada_utc":"2026-12-31T13:22:40Z"}
 {"v":1,"ev":"h","id":"NG=F|REBOTE|2026-12-30T04:00:00","h":6,"ret_pct":-2.58435,"ref_pct":0.0118072,"entrada":2.786,"cierre":2.714,"vela_h":"2026-12-31T04:00:00","evaluada_utc":"2026-12-31T13:22:40Z"}
 {"v":1,"ev":"h","id":"NG=F|REBOTE|2026-12-30T16:00:00","h":3,"ret_pct":-2.23343,"ref_pct":0.0397769,"entrada":2.776,"cierre":2.714,"vela_h":"2026-12-31T04:00:00","evaluada_utc":"2026-12-31T13:22:40Z"}
+{"v":1,"ev":"h","id":"GRF.MC|REBOTE|2026-12-18T09:00:00","h":24,"ret_pct":8.34906,"ref_pct":-0.497452,"entrada":9.5340004,"cierre":10.33,"vela_h":"2026-12-31T13:00:00","evaluada_utc":"2026-12-31T14:32:49Z"}
+{"v":1,"ev":"final","id":"GRF.MC|REBOTE|2026-12-18T09:00:00","mfe_pct":8.61128,"mae_pct":-0.482489,"primero":"objetivo","velas_hasta":9,"ambigua":false,"entrada":9.5340004,"evaluada_utc":"2026-12-31T14:32:49Z"}
+{"v":1,"ev":"h","id":"TEF.MC|VOLUMEN_INUSUAL|2026-12-18T09:00:00","h":24,"ret_pct":3.68217,"ref_pct":-0.255659,"entrada":3.612,"cierre":3.7449999,"vela_h":"2026-12-31T13:00:00","evaluada_utc":"2026-12-31T14:32:49Z"}
+{"v":1,"ev":"final","id":"TEF.MC|VOLUMEN_INUSUAL|2026-12-18T09:00:00","mfe_pct":4.31893,"mae_pct":-1.05205,"primero":"objetivo","velas_hasta":9,"ambigua":false,"entrada":3.612,"evaluada_utc":"2026-12-31T14:32:49Z"}
+{"v":1,"ev":"h","id":"AENA.MC|CORTE_UP|2026-12-24T09:00:00","h":12,"ret_pct":-2.31904,"ref_pct":0.273429,"entrada":28.459999,"cierre":27.799999,"vela_h":"2026-12-31T13:00:00","evaluada_utc":"2026-12-31T14:32:49Z"}
+{"v":1,"ev":"h","id":"AENA.MC|COMPRA|2026-12-24T09:00:00","h":12,"ret_pct":-2.31904,"ref_pct":0.273429,"entrada":28.459999,"cierre":27.799999,"vela_h":"2026-12-31T13:00:00","evaluada_utc":"2026-12-31T14:32:49Z"}
+{"v":1,"ev":"h","id":"TEF.MC|VOLUMEN_INUSUAL|2026-12-29T13:00:00","h":6,"ret_pct":0.375233,"ref_pct":0.0989279,"entrada":3.7309999,"cierre":3.7449999,"vela_h":"2026-12-31T13:00:00","evaluada_utc":"2026-12-31T14:32:49Z"}
+{"v":1,"ev":"h","id":"AMS.MC|VOLUMEN_INUSUAL|2026-12-29T13:00:00","h":6,"ret_pct":-0.617085,"ref_pct":0.137512,"entrada":61.580002,"cierre":61.200001,"vela_h":"2026-12-31T13:00:00","evaluada_utc":"2026-12-31T14:32:49Z"}

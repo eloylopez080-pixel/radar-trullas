@@ -2305,3 +2305,5 @@
 {"v":1,"ev":"h","id":"CL=F|PRE_DOWN|2026-12-28T20:00:00","h":12,"ret_pct":1.94091,"ref_pct":0.748362,"entrada":80.889999,"cierre":79.32,"vela_h":"2026-12-30T20:00:00","evaluada_utc":"2026-12-31T05:22:41Z"}
 {"v":1,"ev":"h","id":"HG=F|PRE_DOWN|2026-12-29T20:00:00","h":6,"ret_pct":-17.7086,"ref_pct":0.385719,"entrada":5.4464998,"cierre":6.4109998,"vela_h":"2026-12-30T20:00:00","evaluada_utc":"2026-12-31T05:22:41Z"}
 {"v":1,"ev":"h","id":"NG=F|REBOTE|2026-12-30T16:00:00","h":1,"ret_pct":0.14409,"ref_pct":0.0662931,"entrada":2.776,"cierre":2.78,"vela_h":"2026-12-30T20:00:00","evaluada_utc":"2026-12-31T05:24:56Z"}
+{"v":1,"ev":"h","id":"COWUSDT|VOLUMEN_INUSUAL|2026-12-30T20:00:00","h":1,"ret_pct":0.631413,"ref_pct":0.0916864,"entrada":0.1267,"cierre":0.1275,"vela_h":"2026-12-31T00:00:00","evaluada_utc":"2026-12-31T06:42:34Z"}
+{"v":1,"ev":"h","id":"GRAMUSDT|REBOTE|2026-12-30T20:00:00","h":1,"ret_pct":1.15607,"ref_pct":-0.128232,"entrada":0.692,"cierre":0.7,"vela_h":"2026-12-31T00:00:00","evaluada_utc":"2026-12-31T06:42:34Z"}

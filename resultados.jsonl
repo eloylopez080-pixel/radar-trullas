@@ -2324,3 +2324,5 @@
 {"v":1,"ev":"h","id":"ANTBUSDT|PRE_UP|2026-12-30T16:00:00","h":3,"ret_pct":1.4372,"ref_pct":0.582877,"entrada":152.38,"cierre":154.57,"vela_h":"2026-12-31T04:00:00","evaluada_utc":"2026-12-31T08:03:36Z"}
 {"v":1,"ev":"h","id":"GRAMUSDT|REBOTE|2026-12-31T00:00:00","h":1,"ret_pct":-0.142857,"ref_pct":-0.135837,"entrada":0.7,"cierre":0.699,"vela_h":"2026-12-31T04:00:00","evaluada_utc":"2026-12-31T08:03:36Z"}
 {"v":1,"ev":"h","id":"ENAUSDT|CORTE_UP|2026-12-31T00:00:00","h":1,"ret_pct":-2.90076,"ref_pct":-0.00198236,"entrada":0.131,"cierre":0.1272,"vela_h":"2026-12-31T04:00:00","evaluada_utc":"2026-12-31T08:03:36Z"}
+{"v":1,"ev":"h","id":"HYPEUSDT|VOLUMEN_INUSUAL|2026-12-31T00:00:00","h":1,"ret_pct":0.618438,"ref_pct":0.00882021,"entrada":69.53,"cierre":69.96,"vela_h":"2026-12-31T04:00:00","evaluada_utc":"2026-12-31T08:12:46Z"}
+{"v":1,"ev":"h","id":"FFUSDT|REBOTE|2026-12-31T00:00:00","h":1,"ret_pct":-6.05686,"ref_pct":-0.359674,"entrada":0.02427,"cierre":0.0228,"vela_h":"2026-12-31T04:00:00","evaluada_utc":"2026-12-31T08:12:46Z"}

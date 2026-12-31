@@ -2365,3 +2365,5 @@
 {"v":1,"ev":"h","id":"GRAMUSDT|REBOTE|2026-12-31T08:00:00","h":1,"ret_pct":-3.56125,"ref_pct":-0.140038,"entrada":0.702,"cierre":0.677,"vela_h":"2026-12-31T12:00:00","evaluada_utc":"2026-12-31T16:03:38Z"}
 {"v":1,"ev":"h","id":"HYPEUSDT|CORTE_UP|2026-12-31T08:00:00","h":1,"ret_pct":-1.48543,"ref_pct":0.0166814,"entrada":71.36,"cierre":70.3,"vela_h":"2026-12-31T12:00:00","evaluada_utc":"2026-12-31T16:03:38Z"}
 {"v":1,"ev":"h","id":"HYPEUSDT|COMPRA|2026-12-31T08:00:00","h":1,"ret_pct":-1.48543,"ref_pct":0.0166814,"entrada":71.36,"cierre":70.3,"vela_h":"2026-12-31T12:00:00","evaluada_utc":"2026-12-31T16:03:38Z"}
+{"v":1,"ev":"h","id":"ROVI.MC|VOLUMEN_INUSUAL|2026-12-31T09:00:00","h":1,"ret_pct":0.0,"ref_pct":0.0331141,"entrada":68.300003,"cierre":68.300003,"vela_h":"2026-12-31T13:00:00","evaluada_utc":"2026-12-31T16:22:45Z"}
+{"v":1,"ev":"h","id":"BKT.MC|PRE_DOWN|2026-12-31T09:00:00","h":1,"ret_pct":0.113855,"ref_pct":0.100535,"entrada":13.175,"cierre":13.16,"vela_h":"2026-12-31T13:00:00","evaluada_utc":"2026-12-31T16:22:45Z"}

@@ -2514,3 +2514,10 @@
 {"v":1,"ev":"h","id":"ADAUSDT|PRE_DOWN|2026-12-31T20:00:00","h":3,"ret_pct":-2.72436,"ref_pct":0.301252,"entrada":0.1248,"cierre":0.1282,"vela_h":"2027-01-01T08:00:00","evaluada_utc":"2027-01-01T12:02:55Z"}
 {"v":1,"ev":"h","id":"INJUSDT|CORTE_DOWN|2027-01-01T04:00:00","h":1,"ret_pct":-0.59964,"ref_pct":0.108269,"entrada":5.003,"cierre":5.033,"vela_h":"2027-01-01T08:00:00","evaluada_utc":"2027-01-01T12:12:52Z"}
 {"v":1,"ev":"h","id":"ONDOUSDT|REBOTE|2027-01-01T04:00:00","h":1,"ret_pct":0.433526,"ref_pct":-0.289013,"entrada":0.1384,"cierre":0.139,"vela_h":"2027-01-01T08:00:00","evaluada_utc":"2027-01-01T12:12:52Z"}
+{"v":1,"ev":"h","id":"BANANAUSDT|VOLUMEN_INUSUAL|2026-12-30T12:00:00","h":12,"ret_pct":-6.25796,"ref_pct":1.63997,"entrada":4.714,"cierre":4.419,"vela_h":"2027-01-01T12:00:00","evaluada_utc":"2027-01-01T16:03:11Z"}
+{"v":1,"ev":"h","id":"ZROUSDT|REBOTE|2026-12-30T12:00:00","h":12,"ret_pct":5.54562,"ref_pct":-3.84144,"entrada":0.559,"cierre":0.59,"vela_h":"2027-01-01T12:00:00","evaluada_utc":"2027-01-01T16:03:11Z"}
+{"v":1,"ev":"h","id":"COWUSDT|VOLUMEN_INUSUAL|2026-12-31T12:00:00","h":6,"ret_pct":-0.571837,"ref_pct":0.623063,"entrada":0.1399,"cierre":0.1391,"vela_h":"2027-01-01T12:00:00","evaluada_utc":"2027-01-01T16:03:11Z"}
+{"v":1,"ev":"h","id":"BANANAUSDT|VOLUMEN_INUSUAL|2027-01-01T00:00:00","h":3,"ret_pct":-14.2608,"ref_pct":0.706377,"entrada":5.154,"cierre":4.419,"vela_h":"2027-01-01T12:00:00","evaluada_utc":"2027-01-01T16:03:11Z"}
+{"v":1,"ev":"h","id":"ADAUSDT|CORTE_DOWN|2027-01-01T00:00:00","h":3,"ret_pct":-4.19355,"ref_pct":0.297339,"entrada":0.124,"cierre":0.1292,"vela_h":"2027-01-01T12:00:00","evaluada_utc":"2027-01-01T16:03:11Z"}
+{"v":1,"ev":"h","id":"SOXLBUSDT|REBOTE|2027-01-01T00:00:00","h":3,"ret_pct":-1.08824,"ref_pct":-0.327407,"entrada":34.0,"cierre":33.63,"vela_h":"2027-01-01T12:00:00","evaluada_utc":"2027-01-01T16:03:11Z"}
+{"v":1,"ev":"h","id":"ONDOUSDT|REBOTE|2027-01-01T08:00:00","h":1,"ret_pct":0.431655,"ref_pct":-0.284595,"entrada":0.139,"cierre":0.1396,"vela_h":"2027-01-01T12:00:00","evaluada_utc":"2027-01-01T16:03:11Z"}

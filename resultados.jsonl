@@ -2479,3 +2479,5 @@
 {"v":1,"ev":"h","id":"GRAMUSDT|REBOTE|2026-12-31T08:00:00","h":3,"ret_pct":-1.56695,"ref_pct":-0.459967,"entrada":0.702,"cierre":0.691,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}
 {"v":1,"ev":"h","id":"HYPEUSDT|CORTE_UP|2026-12-31T08:00:00","h":3,"ret_pct":-1.82175,"ref_pct":0.0198873,"entrada":71.36,"cierre":70.06,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}
 {"v":1,"ev":"h","id":"HYPEUSDT|COMPRA|2026-12-31T08:00:00","h":3,"ret_pct":-1.82175,"ref_pct":0.0198873,"entrada":71.36,"cierre":70.06,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}
+{"v":1,"ev":"h","id":"HYPEUSDT|VOLUMEN_INUSUAL|2026-12-31T16:00:00","h":1,"ret_pct":-1.17083,"ref_pct":0.010589,"entrada":70.89,"cierre":70.06,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:13:07Z"}
+{"v":1,"ev":"h","id":"TRUMPUSDT|PRE_DOWN|2026-12-31T16:00:00","h":1,"ret_pct":-0.684932,"ref_pct":0.10507,"entrada":0.73,"cierre":0.735,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:13:07Z"}

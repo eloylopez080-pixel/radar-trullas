@@ -2500,3 +2500,4 @@
 {"v":1,"ev":"h","id":"TRUMPUSDT|PRE_DOWN|2026-12-31T16:00:00","h":3,"ret_pct":-3.69863,"ref_pct":0.337656,"entrada":0.73,"cierre":0.757,"vela_h":"2027-01-01T04:00:00","evaluada_utc":"2027-01-01T08:03:20Z"}
 {"v":1,"ev":"h","id":"BANANAUSDT|VOLUMEN_INUSUAL|2027-01-01T00:00:00","h":1,"ret_pct":-0.873108,"ref_pct":0.294091,"entrada":5.154,"cierre":5.109,"vela_h":"2027-01-01T04:00:00","evaluada_utc":"2027-01-01T08:03:20Z"}
 {"v":1,"ev":"h","id":"ADAUSDT|CORTE_DOWN|2027-01-01T00:00:00","h":1,"ret_pct":-1.37097,"ref_pct":0.0993817,"entrada":0.124,"cierre":0.1257,"vela_h":"2027-01-01T04:00:00","evaluada_utc":"2027-01-01T08:03:20Z"}
+{"v":1,"ev":"h","id":"SOXLBUSDT|REBOTE|2027-01-01T00:00:00","h":1,"ret_pct":-0.205882,"ref_pct":-0.0978414,"entrada":34.0,"cierre":33.93,"vela_h":"2027-01-01T04:00:00","evaluada_utc":"2027-01-01T08:12:38Z"}

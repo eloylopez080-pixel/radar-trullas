@@ -2472,3 +2472,10 @@
 {"v":1,"ev":"h","id":"MNST|CORTE_DOWN|2026-12-31T09:30:00","h":1,"ret_pct":-0.412183,"ref_pct":0.0141477,"entrada":43.669998,"cierre":43.849998,"vela_h":"2026-12-31T13:30:00","evaluada_utc":"2026-12-31T22:40:36Z"}
 {"v":1,"ev":"h","id":"GOOGL|PRE_DOWN|2026-12-31T09:30:00","h":1,"ret_pct":-0.941023,"ref_pct":0.103383,"entrada":278.42001,"cierre":281.04001,"vela_h":"2026-12-31T13:30:00","evaluada_utc":"2026-12-31T22:40:36Z"}
 {"v":1,"ev":"h","id":"INTC|PRE_DOWN|2026-12-31T09:30:00","h":1,"ret_pct":-0.616277,"ref_pct":0.144286,"entrada":55.169998,"cierre":55.509998,"vela_h":"2026-12-31T13:30:00","evaluada_utc":"2026-12-31T22:40:36Z"}
+{"v":1,"ev":"h","id":"ZROUSDT|REBOTE|2026-12-30T20:00:00","h":6,"ret_pct":-0.527241,"ref_pct":-1.86938,"entrada":0.569,"cierre":0.566,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}
+{"v":1,"ev":"h","id":"WLDUSDT|PRE_UP|2026-12-30T20:00:00","h":6,"ret_pct":-13.0301,"ref_pct":-0.296658,"entrada":0.2594,"cierre":0.2256,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}
+{"v":1,"ev":"h","id":"COWUSDT|VOLUMEN_INUSUAL|2026-12-30T20:00:00","h":6,"ret_pct":7.26125,"ref_pct":0.444376,"entrada":0.1267,"cierre":0.1359,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}
+{"v":1,"ev":"h","id":"GRAMUSDT|REBOTE|2026-12-30T20:00:00","h":6,"ret_pct":-0.144509,"ref_pct":-0.935187,"entrada":0.692,"cierre":0.691,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}
+{"v":1,"ev":"h","id":"GRAMUSDT|REBOTE|2026-12-31T08:00:00","h":3,"ret_pct":-1.56695,"ref_pct":-0.459967,"entrada":0.702,"cierre":0.691,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}
+{"v":1,"ev":"h","id":"HYPEUSDT|CORTE_UP|2026-12-31T08:00:00","h":3,"ret_pct":-1.82175,"ref_pct":0.0198873,"entrada":71.36,"cierre":70.06,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}
+{"v":1,"ev":"h","id":"HYPEUSDT|COMPRA|2026-12-31T08:00:00","h":3,"ret_pct":-1.82175,"ref_pct":0.0198873,"entrada":71.36,"cierre":70.06,"vela_h":"2026-12-31T20:00:00","evaluada_utc":"2027-01-01T00:03:28Z"}

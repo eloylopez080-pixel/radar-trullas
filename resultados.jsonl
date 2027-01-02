@@ -2545,3 +2545,16 @@
 {"v":1,"ev":"h","id":"ONDOUSDT|REBOTE|2027-01-01T16:00:00","h":1,"ret_pct":-3.4188,"ref_pct":-0.275931,"entrada":0.1404,"cierre":0.1356,"vela_h":"2027-01-01T20:00:00","evaluada_utc":"2027-01-02T00:12:41Z"}
 {"v":1,"ev":"h","id":"ENAUSDT|CORTE_UP|2027-01-01T16:00:00","h":1,"ret_pct":-6.29265,"ref_pct":0.0258612,"entrada":0.1319,"cierre":0.1236,"vela_h":"2027-01-01T20:00:00","evaluada_utc":"2027-01-02T00:12:41Z"}
 {"v":1,"ev":"h","id":"BANANAUSDT|VOLUMEN_INUSUAL|2027-01-01T16:00:00","h":1,"ret_pct":-0.309,"ref_pct":0.306977,"entrada":5.178,"cierre":5.162,"vela_h":"2027-01-01T20:00:00","evaluada_utc":"2027-01-02T00:12:41Z"}
+{"v":1,"ev":"h","id":"ZROUSDT|REBOTE|2026-12-29T00:00:00","h":24,"ret_pct":-5.11464,"ref_pct":-6.92224,"entrada":0.567,"cierre":0.538,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"final","id":"ZROUSDT|REBOTE|2026-12-29T00:00:00","mfe_pct":10.0529,"mae_pct":-11.2875,"primero":"stop","velas_hasta":1,"ambigua":false,"entrada":0.567,"evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"h","id":"ALGOUSDT|PRE_UP|2026-12-29T00:00:00","h":24,"ret_pct":-7.38074,"ref_pct":2.36071,"entrada":0.1111,"cierre":0.1029,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"final","id":"ALGOUSDT|PRE_UP|2026-12-29T00:00:00","mfe_pct":10.6211,"mae_pct":-7.65077,"primero":"objetivo","velas_hasta":8,"ambigua":false,"entrada":0.1111,"evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"h","id":"AAVEUSDT|PRE_UP|2026-12-29T00:00:00","h":24,"ret_pct":-7.27568,"ref_pct":-1.94845,"entrada":98.41,"cierre":91.25,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"final","id":"AAVEUSDT|PRE_UP|2026-12-29T00:00:00","mfe_pct":1.82908,"mae_pct":-9.16574,"primero":"stop","velas_hasta":2,"ambigua":false,"entrada":98.41,"evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"h","id":"SPCXBUSDT|PRE_UP|2026-12-29T00:00:00","h":24,"ret_pct":-2.80116,"ref_pct":0.918939,"entrada":155.65,"cierre":151.29,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"final","id":"SPCXBUSDT|PRE_UP|2026-12-29T00:00:00","mfe_pct":2.18439,"mae_pct":-4.65789,"primero":"stop","velas_hasta":3,"ambigua":false,"entrada":155.65,"evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"h","id":"ENAUSDT|CORTE_UP|2026-12-31T00:00:00","h":12,"ret_pct":-9.54198,"ref_pct":-0.403765,"entrada":0.131,"cierre":0.1185,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"h","id":"HYPEUSDT|VOLUMEN_INUSUAL|2026-12-31T00:00:00","h":12,"ret_pct":-0.81979,"ref_pct":-0.211091,"entrada":69.53,"cierre":68.96,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"h","id":"BANANAUSDT|VOLUMEN_INUSUAL|2027-01-01T00:00:00","h":6,"ret_pct":-8.26542,"ref_pct":1.31029,"entrada":5.154,"cierre":4.728,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"h","id":"ADAUSDT|CORTE_DOWN|2027-01-01T00:00:00","h":6,"ret_pct":2.25806,"ref_pct":0.55317,"entrada":0.124,"cierre":0.1212,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"h","id":"SOXLBUSDT|REBOTE|2027-01-01T00:00:00","h":6,"ret_pct":-6.05882,"ref_pct":-0.693508,"entrada":34.0,"cierre":31.94,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}

@@ -2558,3 +2558,4 @@
 {"v":1,"ev":"h","id":"BANANAUSDT|VOLUMEN_INUSUAL|2027-01-01T00:00:00","h":6,"ret_pct":-8.26542,"ref_pct":1.31029,"entrada":5.154,"cierre":4.728,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
 {"v":1,"ev":"h","id":"ADAUSDT|CORTE_DOWN|2027-01-01T00:00:00","h":6,"ret_pct":2.25806,"ref_pct":0.55317,"entrada":0.124,"cierre":0.1212,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
 {"v":1,"ev":"h","id":"SOXLBUSDT|REBOTE|2027-01-01T00:00:00","h":6,"ret_pct":-6.05882,"ref_pct":-0.693508,"entrada":34.0,"cierre":31.94,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:02:53Z"}
+{"v":1,"ev":"h","id":"ADAUSDT|CORTE_DOWN|2027-01-01T20:00:00","h":1,"ret_pct":1.06122,"ref_pct":0.0992916,"entrada":0.1225,"cierre":0.1212,"vela_h":"2027-01-02T00:00:00","evaluada_utc":"2027-01-02T04:12:19Z"}

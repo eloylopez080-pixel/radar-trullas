@@ -2583,3 +2583,4 @@
 {"v":1,"ev":"h","id":"HYPEUSDT|CORTE_UP|2026-12-31T08:00:00","h":12,"ret_pct":-4.03587,"ref_pct":-0.179527,"entrada":71.36,"cierre":68.48,"vela_h":"2027-01-02T08:00:00","evaluada_utc":"2027-01-02T12:03:04Z"}
 {"v":1,"ev":"h","id":"HYPEUSDT|COMPRA|2026-12-31T08:00:00","h":12,"ret_pct":-4.03587,"ref_pct":-0.179527,"entrada":71.36,"cierre":68.48,"vela_h":"2027-01-02T08:00:00","evaluada_utc":"2027-01-02T12:03:04Z"}
 {"v":1,"ev":"h","id":"ADAUSDT|CORTE_DOWN|2027-01-01T20:00:00","h":3,"ret_pct":3.67347,"ref_pct":0.269358,"entrada":0.1225,"cierre":0.118,"vela_h":"2027-01-02T08:00:00","evaluada_utc":"2027-01-02T12:03:04Z"}
+{"v":1,"ev":"h","id":"SOLUSDT|CORTE_DOWN|2027-01-02T04:00:00","h":1,"ret_pct":-0.750961,"ref_pct":0.0887364,"entrada":57.26,"cierre":57.69,"vela_h":"2027-01-02T08:00:00","evaluada_utc":"2027-01-02T12:06:56Z"}

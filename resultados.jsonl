@@ -2586,3 +2586,4 @@
 {"v":1,"ev":"h","id":"SOLUSDT|CORTE_DOWN|2027-01-02T04:00:00","h":1,"ret_pct":-0.750961,"ref_pct":0.0887364,"entrada":57.26,"cierre":57.69,"vela_h":"2027-01-02T08:00:00","evaluada_utc":"2027-01-02T12:06:56Z"}
 {"v":1,"ev":"h","id":"BANKUSDT|VOLUMEN_INUSUAL|2026-12-29T12:00:00","h":24,"ret_pct":-24.5098,"ref_pct":-2.34772,"entrada":0.0204,"cierre":0.0154,"vela_h":"2027-01-02T12:00:00","evaluada_utc":"2027-01-02T16:02:59Z"}
 {"v":1,"ev":"final","id":"BANKUSDT|VOLUMEN_INUSUAL|2026-12-29T12:00:00","mfe_pct":6.86275,"mae_pct":-30.3922,"primero":"stop","velas_hasta":4,"ambigua":false,"entrada":0.0204,"evaluada_utc":"2027-01-02T16:02:59Z"}
+{"v":1,"ev":"h","id":"COWUSDT|VOLUMEN_INUSUAL|2026-12-31T12:00:00","h":12,"ret_pct":-12.223,"ref_pct":1.12974,"entrada":0.1399,"cierre":0.1228,"vela_h":"2027-01-02T12:00:00","evaluada_utc":"2027-01-02T16:12:16Z"}
